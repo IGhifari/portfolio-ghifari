@@ -453,6 +453,18 @@ html.v2-scroll-root body {
   object-position: center 78%;
 }
 
+@media (max-width: 767px) {
+  .v2-hero-diagonal-wrap {
+    align-items: flex-start;
+    padding-top: 250px;
+  }
+
+  .v2-hero-diagonal-mask {
+    width: min(520px, 90vw);
+    height: 310px;
+  }
+}
+
 /* Nakula Hero Bottom "TRUSTED BY / VERIFIED TRACK" Edge-Faded Infinite Marquee */
 .v2-hero-marquee-mask {
   overflow: hidden;
