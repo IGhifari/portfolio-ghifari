@@ -814,8 +814,8 @@ html.v2-scroll-root body {
   border: 1px solid var(--v2-border);
   background-color: var(--v2-bg-elevated);
   transition:
-    border-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .v2-faq-card:hover,
@@ -841,7 +841,7 @@ html.v2-scroll-root body {
   background-color: currentColor;
   transform-origin: center;
   will-change: transform;
-  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .v2-faq-bar--h {
@@ -865,8 +865,8 @@ html.v2-scroll-root body {
   grid-template-rows: 0fr;
   opacity: 0;
   transition:
-    grid-template-rows 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    grid-template-rows 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .v2-faq-card[data-open='true'] .v2-faq-panel {
@@ -880,7 +880,7 @@ html.v2-scroll-root body {
 
 .v2-faq-answer {
   transform: translate3d(0, -6px, 0);
-  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .v2-faq-card[data-open='true'] .v2-faq-answer {
