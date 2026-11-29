@@ -39,7 +39,7 @@ export default function InsightsSection({ shouldReduceMotion }) {
           </div>
 
           <RouterLink
-            to="/study-case"
+            to="/works"
             className="v2-pill-btn !min-w-[180px] !py-3.5 justify-between !text-[var(--v2-accent)] hover:!border-[var(--v2-accent)]"
           >
             <RolloverLabel text={t('v2.common.seeAll')} />
@@ -51,7 +51,7 @@ export default function InsightsSection({ shouldReduceMotion }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
             {/* Left Featured Card (50%) */}
             <RouterLink
-              to={`/study-case/${FEATURED_CASE_STUDIES[0].id}`}
+              to={`/works/${FEATURED_CASE_STUDIES[0].id}`}
               className="group relative lg:col-span-6 min-h-[420px] lg:min-h-[540px] overflow-hidden rounded-[12px] border border-[var(--v2-border)] bg-[#121212] flex flex-col justify-between p-5 sm:p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--v2-accent)]"
             >
               <img
@@ -87,7 +87,7 @@ export default function InsightsSection({ shouldReduceMotion }) {
               {FEATURED_CASE_STUDIES.slice(1).map((study) => (
                 <RouterLink
                   key={study.id}
-                  to={`/study-case/${study.id}`}
+                  to={`/works/${study.id}`}
                   className="group rounded-[12px] border border-[var(--v2-border)] bg-[var(--v2-bg-elevated)] p-3 flex flex-col justify-between gap-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--v2-accent)]"
                 >
                   <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[8px] bg-[var(--v2-surface-elevated)]">

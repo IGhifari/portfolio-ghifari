@@ -334,6 +334,22 @@ ${allProjects
     writePage(isEn ? ['en', 'study-case'] : ['study-case'], listHtml);
     generatedCount++;
     console.log(`[prerender-seo] Generated ${prefix}/study-case/index.html`);
+
+    const worksCanonical = isEn ? `${SITE_ORIGIN}/en/works` : `${SITE_ORIGIN}/works`;
+    const worksHtml = injectSeoMetadata(baseHtml, {
+      lang,
+      basePath: '/works',
+      title: listTitle,
+      description: listDesc,
+      canonicalUrl: worksCanonical,
+      ogImage: DEFAULT_IMAGE,
+      ogType: 'website',
+      schemaData: { ...listSchema, '@id': `${worksCanonical}#collection`, url: worksCanonical },
+      noscriptContent: listNoscript,
+    });
+    writePage(isEn ? ['en', 'works'] : ['works'], worksHtml);
+    generatedCount++;
+    console.log(`[prerender-seo] Generated ${prefix}/works/index.html`);
   }
 
   // 2. Generate /study-case/:slug/index.html & /en/study-case/:slug/index.html
@@ -438,6 +454,22 @@ ${allProjects
       writePage(isEn ? ['en', 'study-case', project.id] : ['study-case', project.id], detailHtml);
       generatedCount++;
       console.log(`[prerender-seo] Generated ${prefix}/study-case/${project.id}/index.html`);
+
+      const workDetailCanonical = `${SITE_ORIGIN}${prefix}/works/${project.id}`;
+      const workDetailHtml = injectSeoMetadata(baseHtml, {
+        lang,
+        basePath: `/works/${project.id}`,
+        title: projectTitle,
+        description: projectDesc,
+        canonicalUrl: workDetailCanonical,
+        ogImage: projectImage,
+        ogType: 'article',
+        schemaData: { ...detailSchema, '@id': `${workDetailCanonical}#article`, url: workDetailCanonical },
+        noscriptContent: detailNoscript,
+      });
+      writePage(isEn ? ['en', 'works', project.id] : ['works', project.id], workDetailHtml);
+      generatedCount++;
+      console.log(`[prerender-seo] Generated ${prefix}/works/${project.id}/index.html`);
     }
   }
 

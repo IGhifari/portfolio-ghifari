@@ -136,7 +136,7 @@ export default function HeroSection({
       </div>
 
       {/* Bottom Section: Blur-Revealed Two-Tone Statement + Infinite Track Marquee & Outlined Blue Pill CTA */}
-      <div className="v2-container relative z-10 space-y-8 md:space-y-12 pt-16 md:pt-0">
+      <div className="v2-container relative z-10 space-y-8 md:space-y-12 pt-[320px] sm:pt-[340px] md:pt-0">
         <div className="max-w-[470px]">
           <p className="text-[24px] md:text-[32px] font-semibold tracking-[-0.05em] leading-[1.06] indent-8 md:indent-12">
             <motion.span

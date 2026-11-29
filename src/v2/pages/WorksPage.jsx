@@ -32,7 +32,7 @@ export default function WorksListV2() {
     updateDocumentMetadata({
       title,
       description,
-      canonicalPath: '/study-case',
+      canonicalPath: '/works',
       ogTitle: title,
       ogDescription: description,
       ogImage: '/portfolio.png',

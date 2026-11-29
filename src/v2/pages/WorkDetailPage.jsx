@@ -101,7 +101,7 @@ export default function WorkDetailV2({ slug }) {
       updateDocumentMetadata({
         title: pageTitle,
         description: pageDesc,
-        canonicalPath: `/study-case/${project.id}`,
+        canonicalPath: `/works/${project.id}`,
         ogTitle: pageTitle,
         ogDescription: pageDesc,
         ogImage: project.image || '/portfolio.png',
@@ -114,7 +114,7 @@ export default function WorkDetailV2({ slug }) {
       updateDocumentMetadata({
         title: notFoundTitle,
         description: t('v2.workDetail.notFoundDesc').replace('{slug}', slug || ''),
-        canonicalPath: `/study-case/${slug || ''}`,
+        canonicalPath: `/works/${slug || ''}`,
         noindex: true,
         lang: language,
       });
@@ -135,7 +135,7 @@ export default function WorkDetailV2({ slug }) {
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <RouterLink
-                to="/study-case"
+                to="/works"
                 className="v2-pill-btn v2-pill-btn--accent !h-[54px] !px-7"
               >
                 <RolloverLabel text={t('v2.workDetail.allWorks')} />
@@ -604,7 +604,7 @@ export default function WorkDetailV2({ slug }) {
             />
 
             <RouterLink
-              to="/study-case"
+              to="/works"
               className="v2-pill-btn !min-w-[190px] !h-[52px] justify-between !text-[var(--v2-accent)] hover:!border-[var(--v2-accent)]"
             >
               <RolloverLabel text={t('v2.common.seeAll')} />

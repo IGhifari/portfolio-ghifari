@@ -2,10 +2,8 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import PropTypes from 'prop-types';
 import {
   motion,
-  useMotionValue,
   useReducedMotion,
   useScroll,
-  useSpring,
   useTransform,
 } from 'framer-motion';
 import { FiArrowUpRight, FiCheck, FiCopy } from 'react-icons/fi';
@@ -25,6 +23,8 @@ import OpeningSequence from '../motion/OpeningSequence';
 import { hasCompletedV2Opening, useV2TransitionState } from '../motion/openingState';
 import RolloverLabel from '../ui/RolloverLabel';
 import MaskedDisplayHeading from '../ui/MaskedDisplayHeading';
+import { useProjectCursorPill } from '../../hooks/useProjectCursorPill';
+import ProjectCursorPill from '../ui/ProjectCursorPill';
 import V2MenuDrawer from './V2MenuDrawer';
 import '../../styles/v2.css';
 
@@ -48,25 +48,7 @@ export function V2WorkGridCard({
   reveal,
 }) {
   const { t, resolve } = useLanguage();
-  const [isHovered, setIsHovered] = useState(false);
-
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const pillX = useSpring(mouseX, { stiffness: 340, damping: 28, mass: 0.4 });
-  const pillY = useSpring(mouseY, { stiffness: 340, damping: 28, mass: 0.4 });
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
-  };
-
-  const handleMouseEnter = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.jump(e.clientX - rect.left);
-    mouseY.jump(e.clientY - rect.top);
-    setIsHovered(true);
-  };
+  const { isHovered, pillX, pillY, cursorHandlers } = useProjectCursorPill(shouldReduceMotion);
 
   const subtitleText = resolve(project.subtitle || project.description);
 
@@ -91,49 +73,34 @@ export function V2WorkGridCard({
       }}
       className="v2-works-grid-card group flex flex-col gap-6 sm:gap-8"
     >
-      <RouterLink
-        to={`/study-case/${project.id}`}
-        aria-label={`${project.title} — ${subtitleText}`}
-        className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--v2-accent)] rounded-[12px]"
-      >
-        <div
-          className="relative"
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={() => setIsHovered(false)}
-          onMouseMove={handleMouseMove}
-        >
-          {/* Floating Cursor Badge ("VIEW PROJECT ↗") */}
-          {!shouldReduceMotion && (
-            <motion.div
-              className="v2-view-project-pill hidden lg:inline-flex"
-              style={{ left: pillX, top: pillY }}
-              animate={{
-                opacity: isHovered ? 1 : 0,
-                scale: isHovered ? 1 : 0.78,
-              }}
-              transition={{ duration: 0.18, ease: NAKULA_EASE }}
-              aria-hidden="true"
-            >
-              <span>{t('v2.common.viewProject')}</span>
-              <FiArrowUpRight size={14} />
-            </motion.div>
-          )}
+      <ProjectCursorPill
+        isHovered={isHovered}
+        pillX={pillX}
+        pillY={pillY}
+        label={t('v2.common.viewProject')}
+        shouldReduceMotion={shouldReduceMotion}
+      />
 
-          <div className="v2-works-grid-mask">
-            <img
-              src={project.image}
-              alt={project.title}
-              loading={index < 2 ? 'eager' : 'lazy'}
-              className="v2-works-grid-img"
-            />
-          </div>
+      <RouterLink
+        to={`/works/${project.id}`}
+        aria-label={`${project.title} — ${subtitleText}`}
+        className="v2-project-cursor-zone block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--v2-accent)] rounded-[12px]"
+        {...cursorHandlers}
+      >
+        <div className="v2-works-grid-mask">
+          <img
+            src={project.image}
+            alt={project.title}
+            loading={index < 2 ? 'eager' : 'lazy'}
+            className="v2-works-grid-img"
+          />
         </div>
       </RouterLink>
 
       <div className="flex flex-col gap-3 sm:gap-4">
         <h3 className="text-[36px] sm:text-[48px] xl:text-[56px] font-semibold tracking-[-0.06em] leading-[1.0] text-[var(--v2-text)]">
           <RouterLink
-            to={`/study-case/${project.id}`}
+            to={`/works/${project.id}`}
             className="hover:text-[var(--v2-text-bright)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--v2-accent)] rounded-sm"
           >
             {project.title}
@@ -226,7 +193,7 @@ export default function V2SubpageShell({ children, scrollKey = '' }) {
 
   const drawerItems = [
     { id: 'home', label: 'HOME', action: () => { setIsMenuOpen(false); navigate('/'); } },
-    { id: 'works', label: 'WORKS', active: true, action: () => { setIsMenuOpen(false); navigate('/study-case'); } },
+    { id: 'works', label: 'WORKS', active: true, action: () => { setIsMenuOpen(false); navigate('/works'); } },
     { id: 'about', label: 'ABOUT', action: () => { setIsMenuOpen(false); navigate('/#v2-about'); } },
     { id: 'contact', label: 'CONTACT', action: scrollToContact },
   ];
@@ -463,7 +430,7 @@ export default function V2SubpageShell({ children, scrollKey = '' }) {
                       </RouterLink>
                     </li>
                     <li>
-                      <RouterLink to="/study-case" className="hover:text-[var(--v2-accent)] transition-colors">
+                      <RouterLink to="/works" className="hover:text-[var(--v2-accent)] transition-colors">
                         Works
                       </RouterLink>
                     </li>

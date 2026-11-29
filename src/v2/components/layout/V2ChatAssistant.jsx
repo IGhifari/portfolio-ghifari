@@ -95,10 +95,11 @@ export default function V2ChatAssistant() {
     (sectionId) => {
       if (!sectionId || typeof sectionId !== 'string') return;
 
-      // Route path (e.g. `/study-case/akseskita`)
+      // Route path (map backend `/study-case/...` citations to V2 `/works/...`)
       if (sectionId.startsWith('/')) {
         setIsOpen(false);
-        navigate(sectionId);
+        const v2Path = sectionId.replace(/^(\/en)?\/study-case(?=\/|$)/, '$1/works');
+        navigate(v2Path);
         return;
       }
 

@@ -1,4 +1,6 @@
-# SPA Rewrites for Project Case Studies & 3D Exploration Game
+# SPA Rewrites for Project Case Studies, V2 Works & 3D Exploration Game
+/works              /index.html         200
+/works/*            /index.html         200
 /study-case         /index.html         200
 /study-case/*       /index.html         200
 /recruiter          /index.html         200

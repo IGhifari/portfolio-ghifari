@@ -43,7 +43,11 @@ export const buildVersionedUrl = (
   targetVersion = DEFAULT_PORTFOLIO_VERSION
 ) => {
   const normalizedVersion = targetVersion === '1' ? '1' : DEFAULT_PORTFOLIO_VERSION;
-  const pathname = loc?.pathname || '/';
+  const rawPathname = loc?.pathname || '/';
+  const pathname =
+    normalizedVersion === '1'
+      ? rawPathname.replace(/^(\/en)?\/works(?=\/|$)/, '$1/study-case')
+      : rawPathname.replace(/^(\/en)?\/study-case(?=\/|$)/, '$1/works');
   const rawSearch = loc?.search || '';
   const hash = loc?.hash || '';
 
@@ -154,10 +158,10 @@ export const parseLocation = (
     };
   }
 
-  if (cleanPath === '/study-case') {
+  if (cleanPath === '/study-case' || cleanPath === '/works') {
     return {
       pathname,
-      cleanPath: '/study-case',
+      cleanPath,
       langPrefix,
       portfolioVersion,
       search,
@@ -240,7 +244,7 @@ export const parseLocation = (
     }
   }
 
-  const detailMatch = cleanPath.match(/^\/study-case\/([a-zA-Z0-9_-]+)$/);
+  const detailMatch = cleanPath.match(/^\/(?:study-case|works)\/([a-zA-Z0-9_-]+)$/);
   if (detailMatch) {
     return {
       pathname,
