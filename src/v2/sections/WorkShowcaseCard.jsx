@@ -1,16 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { FiArrowUpRight } from 'react-icons/fi';
 
 import { useLanguage } from '@/context/LanguageContext';
 import { RouterLink } from '@/context/RouterContext';
-
-const NAKULA_EASE = [0.22, 1, 0.36, 1];
+import { useProjectCursorPill } from '../hooks/useProjectCursorPill';
+import ProjectCursorPill from '../components/ui/ProjectCursorPill';
 
 /**
  * Reusable Work Showcase Card with 3-phase outer scale (`0.62 -> 1 -> 0.62`),
- * inverse inner counter-scale (`1.55 -> 1 -> 1.55`), and spring frosted cursor badge.
+ * inverse inner counter-scale (`1.55 -> 1 -> 1.55`), and spring cursor badge.
  */
 export default function WorkShowcaseCard({
   project,
@@ -21,12 +21,7 @@ export default function WorkShowcaseCard({
 }) {
   const { t, resolve } = useLanguage();
   const cardRef = useRef(null);
-  const [isHovered, setIsHovered] = useState(false);
-
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const pillX = useSpring(mouseX, { stiffness: 340, damping: 28, mass: 0.4 });
-  const pillY = useSpring(mouseY, { stiffness: 340, damping: 28, mass: 0.4 });
+  const { isHovered, pillX, pillY, cursorHandlers } = useProjectCursorPill(shouldReduceMotion);
 
   const { scrollYProgress } = useScroll({
     target: cardRef,
@@ -55,56 +50,31 @@ export default function WorkShowcaseCard({
     return () => observer.disconnect();
   }, [index, onVisible]);
 
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
-  };
-
-  const handleMouseEnter = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.jump(e.clientX - rect.left);
-    mouseY.jump(e.clientY - rect.top);
-    setIsHovered(true);
-  };
-
   const subtitleText = resolve(project.subtitle);
   const descriptionText = resolve(project.description);
   const useScaleChoreography = isDesktop && !shouldReduceMotion;
 
   return (
     <article id={`v2-work-item-${project.id}`} ref={cardRef} className="group w-full">
+      <ProjectCursorPill
+        isHovered={isHovered}
+        pillX={pillX}
+        pillY={pillY}
+        label={t('v2.common.viewProject')}
+        shouldReduceMotion={shouldReduceMotion}
+      />
+
       <motion.div
         style={useScaleChoreography ? { scale: outerScale } : undefined}
         className="origin-center will-change-transform"
       >
         <RouterLink
-          to={`/study-case/${project.id}`}
+          to={`/works/${project.id}`}
           aria-label={`${project.title} — ${subtitleText}`}
-          className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--v2-accent)] rounded-[12px]"
+          className="v2-project-cursor-zone block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--v2-accent)] rounded-[12px]"
+          {...cursorHandlers}
         >
-          <div
-            className="v2-work-card-frame aspect-[16/11] lg:aspect-auto"
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={() => setIsHovered(false)}
-            onMouseMove={handleMouseMove}
-          >
-            {!shouldReduceMotion && (
-              <motion.div
-                className="v2-view-project-pill hidden lg:inline-flex"
-                style={{ left: pillX, top: pillY }}
-                animate={{
-                  opacity: isHovered ? 1 : 0,
-                  scale: isHovered ? 1 : 0.78,
-                }}
-                transition={{ duration: 0.18, ease: NAKULA_EASE }}
-                aria-hidden="true"
-              >
-                <span>{t('v2.common.viewProject')}</span>
-                <FiArrowUpRight size={14} />
-              </motion.div>
-            )}
-
+          <div className="v2-work-card-frame aspect-[16/11] lg:aspect-auto">
             <motion.div
               style={useScaleChoreography ? { scale: innerCounterScale } : undefined}
               className="v2-work-card-img-wrap origin-center"
@@ -124,7 +94,7 @@ export default function WorkShowcaseCard({
       <div className="lg:hidden mt-4 space-y-2">
         <h3 className="text-[32px] font-semibold tracking-[-0.05em] leading-[1.05] text-[var(--v2-text)]">
           <RouterLink
-            to={`/study-case/${project.id}`}
+            to={`/works/${project.id}`}
             className="hover:text-[var(--v2-accent)] transition-colors"
           >
             {project.title}
@@ -138,7 +108,7 @@ export default function WorkShowcaseCard({
         </p>
         <div className="flex flex-wrap items-center gap-4 pt-2 text-xs font-semibold uppercase tracking-[-0.02em]">
           <RouterLink
-            to={`/study-case/${project.id}`}
+            to={`/works/${project.id}`}
             className="inline-flex items-center gap-1 text-[var(--v2-text)] hover:text-[var(--v2-accent)]"
           >
             <span>{t('v2.common.caseStudy')}</span>

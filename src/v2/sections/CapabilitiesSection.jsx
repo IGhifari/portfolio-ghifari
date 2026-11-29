@@ -144,14 +144,14 @@ export default function CapabilitiesSection({
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    navigate(`/study-case/${cap.featuredSlug}`);
+                    navigate(`/works/${cap.featuredSlug}`);
                   }
                 }}
                 tabIndex={0}
                 role="link"
                 aria-label={`${cap.number} ${cap.title}`}
                 className="hidden lg:block overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--v2-accent)] will-change-[height,background-color]"
-                onClick={() => navigate(`/study-case/${cap.featuredSlug}`)}
+                onClick={() => navigate(`/works/${cap.featuredSlug}`)}
               >
                 <div className="v2-container h-full grid grid-cols-12 gap-8 relative">
                   {/* Col 1 (`col-span-3`): `01.` scales smoothly from `32px` centered -> `82px` top-left */}
@@ -310,7 +310,7 @@ export default function CapabilitiesSection({
                       >
                         <div className="pb-10 space-y-5">
                           <RouterLink
-                            to={`/study-case/${cap.featuredSlug}`}
+                            to={`/works/${cap.featuredSlug}`}
                             className="block overflow-hidden rounded-[12px] border border-[var(--v2-border)] bg-[var(--v2-bg-elevated)] aspect-[16/11]"
                           >
                             <img

@@ -78,7 +78,7 @@ export default function HighlightQuoteSection({ shouldReduceMotion }) {
           {/* Right Studio Frame with Scroll Zoom-Out (`1.15 -> 1.0`) */}
           <div ref={highlightImgRef} className="w-full lg:flex-1">
             <RouterLink
-              to="/study-case/project-management"
+              to="/works/project-management"
               className="block overflow-hidden rounded-[14px] border border-[var(--v2-border)] bg-[var(--v2-surface)] aspect-[4/4.4]"
             >
               <motion.img

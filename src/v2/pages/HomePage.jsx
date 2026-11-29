@@ -214,7 +214,7 @@ export default function PortfolioV2() {
       active: activeSection === 'v2-work',
       action: () => {
         setIsMenuOpen(false);
-        navigate('/study-case');
+        navigate('/works');
       },
     },
     {

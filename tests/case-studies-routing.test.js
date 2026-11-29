@@ -144,6 +144,30 @@ test('CONF-03 — Project Case Studies & Client-Side Routing Test Suite', async 
       assert.equal(withVersionParam('/study-case?version=2', '1'), '/study-case?version=2');
       assert.equal(withVersionParam('/study-case', '2'), '/study-case');
       assert.equal(withVersionParam('https://github.com/IGhifari', '1'), 'https://github.com/IGhifari');
+
+      // V2 /works <-> V1 /study-case path mapping on version switch
+      assert.equal(
+        buildVersionedUrl({ pathname: '/works', search: '', hash: '' }, '1'),
+        '/study-case?version=1'
+      );
+      assert.equal(
+        buildVersionedUrl({ pathname: '/en/works/akseskita', search: '', hash: '' }, '1'),
+        '/en/study-case/akseskita?version=1'
+      );
+      assert.equal(
+        buildVersionedUrl({ pathname: '/study-case/akseskita', search: '?version=1', hash: '' }, '2'),
+        '/works/akseskita?version=2'
+      );
+
+      // /works & /works/:slug route parsing
+      const worksList = parseLocation({ pathname: '/works', search: '', hash: '' });
+      assert.equal(worksList.route.type, 'study-case-list');
+      assert.equal(worksList.cleanPath, '/works');
+
+      const enWorksDetail = parseLocation({ pathname: '/en/works/akseskita', search: '', hash: '' });
+      assert.equal(enWorksDetail.route.type, 'study-case-detail');
+      assert.equal(enWorksDetail.route.slug, 'akseskita');
+      assert.equal(enWorksDetail.langPrefix, 'en');
     });
   });
 
@@ -325,6 +349,14 @@ test('CONF-03 — Project Case Studies & Client-Side Routing Test Suite', async 
       assert.ok(fs.existsSync(redirectsPath), '_redirects file must exist');
 
       const content = fs.readFileSync(redirectsPath, 'utf-8');
+      assert.ok(
+        /^\/works\s+\/index\.html\s+200/m.test(content),
+        '_redirects must have /works -> /index.html 200'
+      );
+      assert.ok(
+        /^\/works\/\*\s+\/index\.html\s+200/m.test(content),
+        '_redirects must have /works/* -> /index.html 200'
+      );
       assert.ok(
         /^\/study-case\s+\/index\.html\s+200/m.test(content),
         '_redirects must have /study-case -> /index.html 200'

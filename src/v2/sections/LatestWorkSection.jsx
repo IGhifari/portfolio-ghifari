@@ -110,7 +110,7 @@ export default function LatestWorkSection({
                 >
                   <h3 className="text-[44px] xl:text-[48px] font-semibold tracking-[-0.055em] leading-[1.0] text-[var(--v2-text)]">
                     <RouterLink
-                      to={`/study-case/${activeWork.id}`}
+                      to={`/works/${activeWork.id}`}
                       className="hover:text-[var(--v2-text-bright)] transition-colors"
                     >
                       {activeWork.title}
@@ -121,7 +121,7 @@ export default function LatestWorkSection({
                   </p>
                   <div className="flex flex-wrap items-center gap-4 pt-2 text-[12px] font-semibold uppercase tracking-[-0.02em]">
                     <RouterLink
-                      to={`/study-case/${activeWork.id}`}
+                      to={`/works/${activeWork.id}`}
                       className="inline-flex items-center gap-1 text-[var(--v2-text)] hover:text-[var(--v2-accent)] transition-colors"
                     >
                       <span>{t('v2.common.caseStudy')}</span>
@@ -181,10 +181,10 @@ export default function LatestWorkSection({
           </div>
         </div>
 
-        {/* Centered "MORE PROJECTS ↗" — navigates directly to V2 Selected Works (/study-case) */}
+        {/* Centered "MORE PROJECTS ↗" — navigates directly to V2 Selected Works (/works) */}
         <div className="mt-24 lg:mt-32 flex justify-center">
           <RouterLink
-            to="/study-case"
+            to="/works"
             className="v2-pill-btn !px-8 !py-4 !text-[15px]"
           >
             <RolloverLabel text={t('v2.work.moreProjects')} />

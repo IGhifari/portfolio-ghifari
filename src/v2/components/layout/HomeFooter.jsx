@@ -97,7 +97,7 @@ export default function HomeFooter({
                     </button>
                   </li>
                   <li>
-                    <RouterLink to="/study-case" className="hover:text-[var(--v2-accent)] transition-colors">
+                    <RouterLink to="/works" className="hover:text-[var(--v2-accent)] transition-colors">
                       Case Studies
                     </RouterLink>
                   </li>
