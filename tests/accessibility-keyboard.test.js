@@ -45,7 +45,11 @@ test('STAGE 8B Sprint 1 — Critical & Keyboard Navigation Accessibility Fixes',
   // 2. CRIT-01: GitHub Activity Heatmap Roving TabIndex
   // ==========================================
   await t.test('2. CRIT-01 — GitHub Heatmap Roving TabIndex & Keyboard Traversal', async (t2) => {
-    const githubContent = fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'GithubActivity.jsx'), 'utf-8');
+    const githubDir = path.join(rootDir, 'src', 'v1', 'components', 'github-activity');
+    const githubContent = [
+      fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'GithubActivity.jsx'), 'utf-8'),
+      ...fs.readdirSync(githubDir).sort().map((f) => fs.readFileSync(path.join(githubDir, f), 'utf-8')),
+    ].join('\n');
 
     await t2.test('ensures day cells use roving tabIndex (isFocused ? 0 : -1)', () => {
       // Must not have hardcoded tabIndex={0}

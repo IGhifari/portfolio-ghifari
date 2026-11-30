@@ -88,7 +88,11 @@ test('STAGE 8B Sprint 4 — Final Accessibility Regression & Low Findings Valida
     await t2.test('DeveloperTerminal.jsx, Certificate.jsx, GithubActivity.jsx, and Footer.jsx include new-tab notices', () => {
       const term = readNormalized('src/shared/components/DeveloperTerminal.jsx');
       const cert = readNormalized('src/v1/components/Certificate.jsx');
-      const github = readNormalized('src/v1/components/GithubActivity.jsx');
+      const githubDir = path.join(rootDir, 'src', 'v1', 'components', 'github-activity');
+      const github = [
+        readNormalized('src/v1/components/GithubActivity.jsx'),
+        ...fs.readdirSync(githubDir).sort().map((f) => readNormalized(`src/v1/components/github-activity/${f}`)),
+      ].join('\n');
       const footer = readNormalized('src/v1/components/Footer.jsx');
 
       assert.ok(term.includes("t('nav.opensNewTab')"), 'DeveloperTerminal.jsx must use nav.opensNewTab');
