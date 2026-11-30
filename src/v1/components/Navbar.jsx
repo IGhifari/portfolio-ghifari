@@ -2,12 +2,12 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { IoMenu, IoClose } from 'react-icons/io5';
 import { FiSun, FiMoon, FiDownload, FiBriefcase, FiBox } from 'react-icons/fi';
 import { Link } from 'react-scroll';
-import { useTheme } from '../context/ThemeContext';
-import { useLanguage } from '../context/LanguageContext';
-import { useFocusTrap } from '../hooks/useFocusTrap';
-import { useRouter, RouterLink } from '../context/RouterContext';
-import { RESUME_AVAILABLE, RESUME_URL, RESUME_FILENAME } from '../data/resume';
-import { siteConfig, ENABLE_3D_GAME } from '../config/site';
+import { useTheme } from '../../context/ThemeContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
+import { useRouter, RouterLink } from '../../context/RouterContext';
+import { RESUME_AVAILABLE, RESUME_URL, RESUME_FILENAME } from '../../data/resume';
+import { siteConfig, ENABLE_3D_GAME } from '../../config/site';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);

@@ -2,12 +2,12 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-scroll';
 import { FiArrowUpRight, FiArrowDown, FiGithub, FiLinkedin, FiDownload, FiBriefcase } from 'react-icons/fi';
-import { useTheme } from '../context/ThemeContext';
-import { useLanguage } from '../context/LanguageContext';
-import { RESUME_AVAILABLE, RESUME_URL, RESUME_FILENAME } from '../data/resume';
-import { profileData } from '../data/profile';
-import { RouterLink } from '../context/RouterContext';
-import { generateLanyardTextures } from '../utils/lanyardCardGenerator';
+import { useTheme } from '../../context/ThemeContext';
+import { useLanguage } from '../../context/LanguageContext';
+import { RESUME_AVAILABLE, RESUME_URL, RESUME_FILENAME } from '../../data/resume';
+import { profileData } from '../../data/profile';
+import { RouterLink } from '../../context/RouterContext';
+import { generateLanyardTextures } from '../../utils/lanyardCardGenerator';
 import Threads from './reactbits/Threads';
 import TechText from './reactbits/TechText';
 

@@ -157,7 +157,7 @@ describe('Major Seasonal Events Theme System Test Suite', () => {
     const ctxSource = fs.readFileSync(path.join(rootDir, 'src', 'context', 'ThemeContext.jsx'), 'utf-8');
     assert.ok(ctxSource.includes('removeProperty'), 'Default months must strip seasonal inline overrides');
 
-    const fxSource = fs.readFileSync(path.join(rootDir, 'src', 'components', 'SeasonalEffects.jsx'), 'utf-8');
+    const fxSource = fs.readFileSync(path.join(rootDir, 'src', 'shared', 'components', 'SeasonalEffects.jsx'), 'utf-8');
     assert.ok(fxSource.includes('!season?.isSeasonalActive'), 'Effects must render null in default months');
 
     const fxCss = fs.readFileSync(path.join(rootDir, 'src', 'styles', 'SeasonalEffects.css'), 'utf-8');

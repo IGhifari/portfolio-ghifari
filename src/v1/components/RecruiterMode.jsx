@@ -18,17 +18,17 @@ import {
   FiLayers,
 } from 'react-icons/fi';
 import { SiNpm } from 'react-icons/si';
-import { useLanguage } from '../context/LanguageContext';
-import { RouterLink } from '../context/RouterContext';
-import { profileData } from '../data/profile';
-import { experiences } from '../data/experience';
-import { educationMetadata } from '../data/education';
-import { techCategoriesData } from '../data/skills';
-import { selectedProjects } from '../data/projects';
-import { directEmail } from '../data/contact';
-import { RESUME_URL, RESUME_FILENAME, RESUME_AVAILABLE } from '../data/resume';
-import { updateDocumentMetadata, generateRecruiterSchema } from '../utils/seo';
-import { siteConfig } from '../config/site';
+import { useLanguage } from '../../context/LanguageContext';
+import { RouterLink } from '../../context/RouterContext';
+import { profileData } from '../../data/profile';
+import { experiences } from '../../data/experience';
+import { educationMetadata } from '../../data/education';
+import { techCategoriesData } from '../../data/skills';
+import { selectedProjects } from '../../data/projects';
+import { directEmail } from '../../data/contact';
+import { RESUME_URL, RESUME_FILENAME, RESUME_AVAILABLE } from '../../data/resume';
+import { updateDocumentMetadata, generateRecruiterSchema } from '../../utils/seo';
+import { siteConfig } from '../../config/site';
 
 const RecruiterMode = () => {
   const { language, t } = useLanguage();

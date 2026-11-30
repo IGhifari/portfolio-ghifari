@@ -28,8 +28,8 @@ import ProjectCursorPill from '../ui/ProjectCursorPill';
 import V2MenuDrawer from './V2MenuDrawer';
 import '../../styles/v2.css';
 
-const SeasonalEffects = lazy(() => import('@/components/SeasonalEffects'));
-const DeveloperTerminal = lazy(() => import('@/components/DeveloperTerminal'));
+const SeasonalEffects = lazy(() => import('@/shared/components/SeasonalEffects'));
+const DeveloperTerminal = lazy(() => import('@/shared/components/DeveloperTerminal'));
 const V2ChatAssistant = lazy(() => import('./V2ChatAssistant'));
 
 const NAKULA_EASE = [0.22, 1, 0.36, 1];

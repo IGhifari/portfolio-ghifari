@@ -11,16 +11,16 @@ import {
   FiZap,
 } from 'react-icons/fi';
 import { SiGithub } from 'react-icons/si';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../../context/LanguageContext';
 import {
   fetchGithubData,
   clearGithubCache,
   formatRepoDate,
   calculateContributionStats,
   GITHUB_PROFILE_URL,
-} from '../services/githubService';
-import { initialContributionsData } from '../data/githubContributions';
-import { siteConfig } from '../config/site';
+} from '../../services/githubService';
+import { initialContributionsData } from '../../data/githubContributions';
+import { siteConfig } from '../../config/site';
 
 const GITHUB_AVATAR_URL = `https://avatars.githubusercontent.com/${siteConfig.author.githubUsername}?v=4`;
 

@@ -18,12 +18,12 @@ import {
 } from 'react-icons/fi';
 import { IoLogoGithub } from 'react-icons/io';
 import { FaLinkedin, FaInstagram } from 'react-icons/fa';
-import { useLanguage } from '../context/LanguageContext';
-import { useTheme } from '../context/ThemeContext';
-import { directEmail, contactChannelsData } from '../data/contact';
-import { validateContactForm } from '../utils/contactValidation.js';
-import { siteConfig } from '../config/site';
-import '../styles/Contact.css';
+import { useLanguage } from '../../context/LanguageContext';
+import { useTheme } from '../../context/ThemeContext';
+import { directEmail, contactChannelsData } from '../../data/contact';
+import { validateContactForm } from '../../utils/contactValidation.js';
+import { siteConfig } from '../../config/site';
+import '../../styles/Contact.css';
 
 const channelIconsByKey = {
   github: <IoLogoGithub size={18} aria-hidden="true" />,

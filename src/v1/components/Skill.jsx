@@ -33,10 +33,10 @@ import { GrMysql } from 'react-icons/gr';
 import { VscVscode, VscSparkle } from 'react-icons/vsc';
 import { TbTablePlus } from 'react-icons/tb';
 import { FiCpu, FiPackage } from 'react-icons/fi';
-import { useLanguage } from '../context/LanguageContext';
-import { techCategoriesData } from '../data/skills';
+import { useLanguage } from '../../context/LanguageContext';
+import { techCategoriesData } from '../../data/skills';
 import LogoLoop from './reactbits/LogoLoop';
-import '../styles/Skill.css';
+import '../../styles/Skill.css';
 
 
 const techLogos = [

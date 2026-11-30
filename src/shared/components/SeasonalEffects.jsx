@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import PropTypes from 'prop-types';
 import { useReducedMotion } from 'framer-motion';
-import { useTheme } from '../context/ThemeContext';
-import { ENABLE_SEASONAL_THEMES } from '../config/site';
-import '../styles/SeasonalEffects.css';
+import { useTheme } from '../../context/ThemeContext';
+import { ENABLE_SEASONAL_THEMES } from '../../config/site';
+import '../../styles/SeasonalEffects.css';
 
 /**
  * Minimalist geometric SVG glyphs strictly for the 6 single-month seasonal events.

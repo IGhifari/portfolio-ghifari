@@ -2,8 +2,8 @@ import { useState } from "react";
 import { FaPause, FaPlay, FaStepBackward, FaStepForward } from "react-icons/fa";
 import { IoClose } from "react-icons/io5";
 import { FiMusic, FiChevronUp } from "react-icons/fi";
-import { useAudioPlayer } from "../hooks/useAudioPlayer";
-import { useLanguage } from "../context/LanguageContext";
+import { useAudioPlayer } from "../../hooks/useAudioPlayer";
+import { useLanguage } from "../../context/LanguageContext";
 
 const songs = [
     {

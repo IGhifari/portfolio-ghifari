@@ -7,16 +7,16 @@ import {
   FiMaximize2,
   FiMinimize2,
 } from 'react-icons/fi';
-import { useLanguage } from '../context/LanguageContext';
-import { useTheme } from '../context/ThemeContext';
-import { useFocusTrap } from '../hooks/useFocusTrap';
-import { useRouter } from '../context/RouterContext';
-import { siteConfig } from '../config/site';
+import { useLanguage } from '../../context/LanguageContext';
+import { useTheme } from '../../context/ThemeContext';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
+import { useRouter } from '../../context/RouterContext';
+import { siteConfig } from '../../config/site';
 import {
   executeTerminalCommand,
   parseCommandLine,
-} from '../utils/terminalCommands';
-import { getCachedGithubData, fetchGithubData } from '../services/githubService';
+} from '../../utils/terminalCommands';
+import { getCachedGithubData, fetchGithubData } from '../../services/githubService';
 import TerminalOutputEntry from './terminal/TerminalOutputEntry';
 
 const QUICK_COMMAND_CHIPS = [

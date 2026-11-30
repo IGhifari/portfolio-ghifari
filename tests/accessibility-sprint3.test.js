@@ -16,7 +16,7 @@ test('STAGE 8B Sprint 3 — Touch Targets, Reduced Motion, Contrast & Semantic C
   // ==========================================
   await t.test('1. MED-01 — Touch Target Expansion (>= 44x44px Hit Target)', async (t2) => {
     await t2.test('DeveloperTerminal macOS action dots and controls have expanded touch targets', () => {
-      const content = fs.readFileSync(path.join(rootDir, 'src', 'components', 'DeveloperTerminal.jsx'), 'utf-8');
+      const content = fs.readFileSync(path.join(rootDir, 'src', 'shared', 'components', 'DeveloperTerminal.jsx'), 'utf-8');
 
       // Action dots must have touch manipulation and hit area >= 44px
       assert.ok(content.includes('after:min-w-[44px] after:min-h-[44px]'), 'Terminal action dots must expand hit area to >= 44x44px');
@@ -27,7 +27,7 @@ test('STAGE 8B Sprint 3 — Touch Targets, Reduced Motion, Contrast & Semantic C
     });
 
     await t2.test('SoundButton mobile toggle and player controls meet touch target standards', () => {
-      const content = fs.readFileSync(path.join(rootDir, 'src', 'components', 'SoundButton.jsx'), 'utf-8');
+      const content = fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'SoundButton.jsx'), 'utf-8');
 
       // Mini mobile button must be at least 44x44px
       assert.ok(content.includes('min-w-[44px] min-h-[44px]'), 'SoundButton mobile toggle must be at least 44x44px');
@@ -43,14 +43,14 @@ test('STAGE 8B Sprint 3 — Touch Targets, Reduced Motion, Contrast & Semantic C
     });
 
     await t2.test('ChatAssistant controls have expanded touch targets', () => {
-      const content = fs.readFileSync(path.join(rootDir, 'src', 'components', 'ChatAssistant.jsx'), 'utf-8');
+      const content = fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'ChatAssistant.jsx'), 'utf-8');
 
       assert.ok(content.includes('id="chatbot-close-btn"'), 'Chat close button exists');
       assert.ok(content.includes('after:min-w-[44px] after:min-h-[44px]'), 'ChatAssistant close/send buttons must expand hit area to >= 44px');
     });
 
     await t2.test('Profile social channels provide comfortable touch targets', () => {
-      const content = fs.readFileSync(path.join(rootDir, 'src', 'components', 'Profile.jsx'), 'utf-8');
+      const content = fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'Profile.jsx'), 'utf-8');
 
       assert.ok(content.includes('min-w-[40px] min-h-[40px]'), 'Profile social links must have minimum dimension >= 40px');
       assert.ok(content.includes('after:min-w-[44px] after:min-h-[44px]'), 'Profile social links must have pseudo hit area >= 44px');
@@ -62,7 +62,7 @@ test('STAGE 8B Sprint 3 — Touch Targets, Reduced Motion, Contrast & Semantic C
   // ==========================================
   await t.test('2. MED-02 — Reduced Motion Support across Components', async (t2) => {
     await t2.test('AcademicBackground respects prefers-reduced-motion via useReducedMotion', () => {
-      const content = fs.readFileSync(path.join(rootDir, 'src', 'components', 'AcademicBackground.jsx'), 'utf-8');
+      const content = fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'AcademicBackground.jsx'), 'utf-8');
 
       assert.ok(content.includes('useReducedMotion'), 'AcademicBackground must import and call useReducedMotion');
       assert.ok(content.includes('shouldReduceMotion'), 'AcademicBackground must branch motion props based on shouldReduceMotion');
@@ -70,7 +70,7 @@ test('STAGE 8B Sprint 3 — Touch Targets, Reduced Motion, Contrast & Semantic C
     });
 
     await t2.test('Certificate respects prefers-reduced-motion for headers, cards, and modal', () => {
-      const content = fs.readFileSync(path.join(rootDir, 'src', 'components', 'Certificate.jsx'), 'utf-8');
+      const content = fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'Certificate.jsx'), 'utf-8');
 
       assert.ok(content.includes('useReducedMotion'), 'Certificate must import and call useReducedMotion');
       assert.ok(content.includes('shouldReduceMotion'), 'Certificate must branch motion props based on shouldReduceMotion');
@@ -78,21 +78,21 @@ test('STAGE 8B Sprint 3 — Touch Targets, Reduced Motion, Contrast & Semantic C
     });
 
     await t2.test('DeveloperTerminal suppresses 3D scaling and coordinate offsets when motion is reduced', () => {
-      const content = fs.readFileSync(path.join(rootDir, 'src', 'components', 'DeveloperTerminal.jsx'), 'utf-8');
+      const content = fs.readFileSync(path.join(rootDir, 'src', 'shared', 'components', 'DeveloperTerminal.jsx'), 'utf-8');
 
       assert.ok(content.includes('useReducedMotion'), 'DeveloperTerminal must import and call useReducedMotion');
       assert.ok(content.includes('shouldReduceMotion ? { opacity: 1 }'), 'DeveloperTerminal modal window must disable scale and y-shift when reduced');
     });
 
     await t2.test('SoundButton equalizer stops animations when prefers-reduced-motion is active', () => {
-      const content = fs.readFileSync(path.join(rootDir, 'src', 'components', 'SoundButton.jsx'), 'utf-8');
+      const content = fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'SoundButton.jsx'), 'utf-8');
 
       assert.ok(content.includes('motion-reduce:animate-none'), 'Equalizer bars must have motion-reduce:animate-none');
       assert.ok(content.includes('@media (prefers-reduced-motion: reduce)'), 'Style block must include prefers-reduced-motion media query');
     });
 
     await t2.test('Threads WebGL canvas listens to reduced motion and halts continuous animation loop', () => {
-      const content = fs.readFileSync(path.join(rootDir, 'src', 'components', 'reactbits', 'Threads.jsx'), 'utf-8');
+      const content = fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'reactbits', 'Threads.jsx'), 'utf-8');
 
       assert.ok(content.includes('(prefers-reduced-motion: reduce)'), 'Threads must check prefers-reduced-motion query');
       assert.ok(content.includes('renderStaticFrame'), 'Threads must render a static frame instead of running loop when motion is reduced');
@@ -104,7 +104,7 @@ test('STAGE 8B Sprint 3 — Touch Targets, Reduced Motion, Contrast & Semantic C
   // ==========================================
   await t.test('3. MED-03 — Developer Terminal Status Bar Contrast', async (t2) => {
     await t2.test('verifies terminal status bar uses text-neutral-400 (>= 6:1 contrast ratio)', () => {
-      const content = fs.readFileSync(path.join(rootDir, 'src', 'components', 'DeveloperTerminal.jsx'), 'utf-8');
+      const content = fs.readFileSync(path.join(rootDir, 'src', 'shared', 'components', 'DeveloperTerminal.jsx'), 'utf-8');
 
       // Must not use low-contrast text-neutral-500 in footer status bar
       assert.ok(!content.includes('text-neutral-500 select-none shrink-0'), 'Terminal footer must not use text-neutral-500');
@@ -139,9 +139,9 @@ test('STAGE 8B Sprint 3 — Touch Targets, Reduced Motion, Contrast & Semantic C
       const readNormalized = (...segments) =>
         fs.readFileSync(path.join(rootDir, ...segments), 'utf-8').replace(/\r\n/g, '\n');
 
-      const projectContent = readNormalized('src', 'components', 'Project.jsx');
-      const masonryCardContent = readNormalized('src', 'components', 'project', 'ProjectMasonryCard.jsx');
-      const archiveCardContent = readNormalized('src', 'components', 'project', 'ProjectArchiveCard.jsx');
+      const projectContent = readNormalized('src', 'v1', 'components', 'Project.jsx');
+      const masonryCardContent = readNormalized('src', 'v1', 'components', 'project', 'ProjectMasonryCard.jsx');
+      const archiveCardContent = readNormalized('src', 'v1', 'components', 'project', 'ProjectArchiveCard.jsx');
 
       // No role="button" in Project.jsx or its extracted card components
       assert.ok(!projectContent.includes('role="button"'), 'Project.jsx must not contain any role="button"');
@@ -160,7 +160,7 @@ test('STAGE 8B Sprint 3 — Touch Targets, Reduced Motion, Contrast & Semantic C
     });
 
     await t2.test('Certificate.jsx uses semantic <button type="button"> for preview cards', () => {
-      const rawContent = fs.readFileSync(path.join(rootDir, 'src', 'components', 'Certificate.jsx'), 'utf-8');
+      const rawContent = fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'Certificate.jsx'), 'utf-8');
       const content = rawContent.replace(/\r\n/g, '\n');
 
       // No role="button" in Certificate.jsx
@@ -168,16 +168,21 @@ test('STAGE 8B Sprint 3 — Touch Targets, Reduced Motion, Contrast & Semantic C
       assert.ok(content.includes('<button\n              type="button"\n              data-cursor-label="Preview"'), 'Certificate preview container must use button');
     });
 
-    await t2.test('confirms zero occurrences of role="button" in all src/components JSX files', () => {
-      const compDir = path.join(rootDir, 'src', 'components');
-      const files = fs.readdirSync(compDir).filter((f) => f.endsWith('.jsx'));
+    await t2.test('confirms zero occurrences of role="button" in all src/v1/components and src/shared/components JSX files', () => {
+      const compDirs = [
+        path.join(rootDir, 'src', 'v1', 'components'),
+        path.join(rootDir, 'src', 'shared', 'components'),
+      ];
 
       const offendingFiles = [];
-      for (const file of files) {
-        const filePath = path.join(compDir, file);
-        const text = fs.readFileSync(filePath, 'utf-8');
-        if (text.includes('role="button"') || text.includes("role='button'")) {
-          offendingFiles.push(file);
+      for (const compDir of compDirs) {
+        const files = fs.readdirSync(compDir).filter((f) => f.endsWith('.jsx'));
+        for (const file of files) {
+          const filePath = path.join(compDir, file);
+          const text = fs.readFileSync(filePath, 'utf-8');
+          if (text.includes('role="button"') || text.includes("role='button'")) {
+            offendingFiles.push(path.relative(rootDir, filePath));
+          }
         }
       }
 

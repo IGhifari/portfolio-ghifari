@@ -1,5 +1,5 @@
 import { FaClock } from 'react-icons/fa';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../../context/LanguageContext';
 
 const BUILD_DATE_ISO = typeof __BUILD_DATE__ !== 'undefined' ? __BUILD_DATE__ : '2026-10-28';
 

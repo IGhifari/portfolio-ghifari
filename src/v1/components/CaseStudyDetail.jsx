@@ -14,14 +14,14 @@ import {
   FiCode,
   FiBookOpen,
 } from 'react-icons/fi';
-import { useLanguage } from '../context/LanguageContext';
-import { RouterLink } from '../context/RouterContext';
-import { getProjectBySlug } from '../data/projects';
-import { updateDocumentMetadata, generateCaseStudyDetailSchema } from '../utils/seo';
+import { useLanguage } from '../../context/LanguageContext';
+import { RouterLink } from '../../context/RouterContext';
+import { getProjectBySlug } from '../../data/projects';
+import { updateDocumentMetadata, generateCaseStudyDetailSchema } from '../../utils/seo';
 import { SiNpm } from 'react-icons/si';
-import { siteConfig } from '../config/site';
+import { siteConfig } from '../../config/site';
 
-const IdKitPlayground = lazy(() => import('./IdKitPlayground'));
+const IdKitPlayground = lazy(() => import('@/shared/components/IdKitPlayground'));
 
 const CaseStudyDetail = ({ slug }) => {
   const { language, t } = useLanguage();

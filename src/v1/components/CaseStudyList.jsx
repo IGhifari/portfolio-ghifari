@@ -15,9 +15,9 @@ import {
   FiCode,
 } from 'react-icons/fi';
 import { SiNpm } from 'react-icons/si';
-import { useLanguage } from '../context/LanguageContext';
-import { RouterLink } from '../context/RouterContext';
-import { allProjects } from '../data/projects';
+import { useLanguage } from '../../context/LanguageContext';
+import { RouterLink } from '../../context/RouterContext';
+import { allProjects } from '../../data/projects';
 import {
   getAvailableTechnologies,
   getAvailableCategories,
@@ -25,9 +25,9 @@ import {
   DEFAULT_CATEGORY,
   DEFAULT_TECH,
   DEFAULT_SORT,
-} from '../utils/projectExplorer';
-import { updateDocumentMetadata, generateCaseStudyListSchema } from '../utils/seo';
-import { siteConfig } from '../config/site';
+} from '../../utils/projectExplorer';
+import { updateDocumentMetadata, generateCaseStudyListSchema } from '../../utils/seo';
+import { siteConfig } from '../../config/site';
 import FilterDropdown from './ui/FilterDropdown';
 
 const CaseStudyList = () => {

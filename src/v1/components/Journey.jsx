@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useReducedMotion } from 'framer-motion';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../../context/LanguageContext';
 
 const Journey = () => {
   const containerRef = useRef(null);

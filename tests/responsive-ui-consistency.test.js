@@ -23,7 +23,7 @@ test('Phase 8 — Responsive Polish & UI Consistency Regression Guards', async (
     assert.equal(translations.id.terminal.directEmail, 'Email Langsung');
     assert.equal(translations.en.terminal.directEmail, 'Direct Email');
 
-    const entrySource = readSource('src', 'components', 'terminal', 'TerminalOutputEntry.jsx');
+    const entrySource = readSource('src', 'shared', 'components', 'terminal', 'TerminalOutputEntry.jsx');
     assert.ok(
       entrySource.includes("t('terminal.directEmail')"),
       'TerminalOutputEntry.jsx must render t(\'terminal.directEmail\') for the direct email link'
@@ -35,13 +35,13 @@ test('Phase 8 — Responsive Polish & UI Consistency Regression Guards', async (
   });
 
   await t.test('2. Modal and drawer stacking stays above floating controls without root stacking trap', () => {
-    const switcherSource = readSource('src', 'components', 'PortfolioSwitcher.jsx');
-    const v1ChatSource = readSource('src', 'components', 'ChatAssistant.jsx');
+    const switcherSource = readSource('src', 'shared', 'components', 'PortfolioSwitcher.jsx');
+    const v1ChatSource = readSource('src', 'v1', 'components', 'ChatAssistant.jsx');
     const v2ChatSource = readSource('src', 'v2', 'components', 'layout', 'V2ChatAssistant.jsx');
-    const navbarSource = readSource('src', 'components', 'Navbar.jsx');
-    const projectSource = readSource('src', 'components', 'Project.jsx');
+    const navbarSource = readSource('src', 'v1', 'components', 'Navbar.jsx');
+    const projectSource = readSource('src', 'v1', 'components', 'Project.jsx');
     const v2DrawerSource = readSource('src', 'v2', 'components', 'layout', 'V2MenuDrawer.jsx');
-    const terminalSource = readSource('src', 'components', 'DeveloperTerminal.jsx');
+    const terminalSource = readSource('src', 'shared', 'components', 'DeveloperTerminal.jsx');
     const v2Css = readSource('src', 'v2', 'styles', 'v2.css');
 
     const switcherZ = extractZIndex(switcherSource, 'PortfolioSwitcher.jsx');

@@ -2,14 +2,14 @@ import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { FiArrowUpRight, FiX } from 'react-icons/fi';
 
-import { selectedProjects, otherProjects } from '../data/projects';
-import { useLanguage } from '../context/LanguageContext';
-import { useFocusTrap } from '../hooks/useFocusTrap';
-import { RouterLink } from '../context/RouterContext';
+import { selectedProjects, otherProjects } from '../../data/projects';
+import { useLanguage } from '../../context/LanguageContext';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
+import { RouterLink } from '../../context/RouterContext';
 import ProjectMasonryCard from './project/ProjectMasonryCard';
 import ProjectArchiveCard from './project/ProjectArchiveCard';
 import ProjectModalContent from './project/ProjectModalContent';
-import '../styles/Project.css';
+import '../../styles/Project.css';
 
 const CATEGORY_KEYS = ['all', 'fullstack', 'webapp', 'library', 'game'];
 

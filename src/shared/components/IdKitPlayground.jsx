@@ -10,14 +10,14 @@ import {
   FiCalendar,
   FiMapPin,
 } from 'react-icons/fi';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../../context/LanguageContext';
 import {
   evaluateFormatSample,
   evaluateNikSample,
   evaluatePhoneSample,
   evaluateLiburSample,
   evaluateWilayahSample,
-} from '../utils/idKitPlaygroundHelpers';
+} from '../../utils/idKitPlaygroundHelpers';
 
 const TABS = [
   {

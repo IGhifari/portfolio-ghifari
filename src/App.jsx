@@ -10,7 +10,7 @@ import { updateDocumentMetadata } from './utils/seo';
 import { siteConfig, ENABLE_SEASONAL_THEMES } from './config/site';
 
 // Eagerly loaded default V2 experience & shared chrome
-import PortfolioSwitcher from './components/PortfolioSwitcher';
+import PortfolioSwitcher from './shared/components/PortfolioSwitcher';
 import PortfolioV2 from './v2/pages/HomePage';
 import V2PageTransition from './v2/components/motion/PageTransition';
 import {
@@ -19,36 +19,36 @@ import {
 } from './v2/components/motion/openingState';
 
 // Lazy-loaded V1 above-the-fold & below-the-fold components
-const Navbar = lazy(() => import('./components/Navbar'));
-const Profile = lazy(() => import('./components/Profile'));
-const Project = lazy(() => import('./components/Project'));
+const Navbar = lazy(() => import('./v1/components/Navbar'));
+const Profile = lazy(() => import('./v1/components/Profile'));
+const Project = lazy(() => import('./v1/components/Project'));
 
 // Lazy-loaded below-the-fold components
-const SoundButton = lazy(() => import('./components/SoundButton'));
-const ChatAssistant = lazy(() => import('./components/ChatAssistant'));
-const About = lazy(() => import('./components/About'));
-const Experience = lazy(() => import('./components/Experience'));
-const Journey = lazy(() => import('./components/Journey'));
-const Skills = lazy(() => import('./components/Skill'));
-const GithubActivity = lazy(() => import('./components/GithubActivity'));
-const Certificate = lazy(() => import('./components/Certificate'));
-const AcademicBackground = lazy(() => import('./components/AcademicBackground'));
-const DeveloperTerminal = lazy(() => import('./components/DeveloperTerminal'));
-const TargetCursor = lazy(() => import('./components/TargetCursor'));
-const Contact = lazy(() => import('./components/Contact'));
-const Footer = lazy(() => import('./components/Footer'));
-const CaseStudyList = lazy(() => import('./components/CaseStudyList'));
-const CaseStudyDetail = lazy(() => import('./components/CaseStudyDetail'));
+const SoundButton = lazy(() => import('./v1/components/SoundButton'));
+const ChatAssistant = lazy(() => import('./v1/components/ChatAssistant'));
+const About = lazy(() => import('./v1/components/About'));
+const Experience = lazy(() => import('./v1/components/Experience'));
+const Journey = lazy(() => import('./v1/components/Journey'));
+const Skills = lazy(() => import('./v1/components/Skill'));
+const GithubActivity = lazy(() => import('./v1/components/GithubActivity'));
+const Certificate = lazy(() => import('./v1/components/Certificate'));
+const AcademicBackground = lazy(() => import('./v1/components/AcademicBackground'));
+const DeveloperTerminal = lazy(() => import('./shared/components/DeveloperTerminal'));
+const TargetCursor = lazy(() => import('./v1/components/TargetCursor'));
+const Contact = lazy(() => import('./v1/components/Contact'));
+const Footer = lazy(() => import('./v1/components/Footer'));
+const CaseStudyList = lazy(() => import('./v1/components/CaseStudyList'));
+const CaseStudyDetail = lazy(() => import('./v1/components/CaseStudyDetail'));
 const WorksListV2 = lazy(() => import('./v2/pages/WorksPage'));
 const WorkDetailV2 = lazy(() => import('./v2/pages/WorkDetailPage'));
-const RecruiterMode = lazy(() => import('./components/RecruiterMode'));
+const RecruiterMode = lazy(() => import('./v1/components/RecruiterMode'));
 const GameHub = lazy(() => import('./game/hub/GameHub'));
 const GamePage = lazy(() => import('./game/GamePage'));
 const StackPage = lazy(() => import('./game/stack/StackPage'));
 const BugsPage = lazy(() => import('./game/bugs/BugsPage'));
 const RunnerPage = lazy(() => import('./game/runner/RunnerPage'));
-const SeasonalEffects = lazy(() => import('./components/SeasonalEffects'));
-const NotFound = lazy(() => import('./components/NotFound'));
+const SeasonalEffects = lazy(() => import('./shared/components/SeasonalEffects'));
+const NotFound = lazy(() => import('./v1/components/NotFound'));
 
 /**
  * Defers mounting of below-the-fold lazy sections until the user scrolls near

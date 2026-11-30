@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { FiBookOpen, FiCalendar, FiMapPin } from 'react-icons/fi';
-import { useLanguage } from '../context/LanguageContext';
-import { educationMetadata } from '../data/education';
+import { useLanguage } from '../../context/LanguageContext';
+import { educationMetadata } from '../../data/education';
 
 const AcademicBackground = () => {
   const { t } = useLanguage();

@@ -1,10 +1,10 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { FiAward, FiMaximize2, FiX, FiExternalLink, FiCalendar } from 'react-icons/fi';
-import { certificates } from '../data/certificates';
-import { useLanguage } from '../context/LanguageContext';
-import { useFocusTrap } from '../hooks/useFocusTrap';
-import '../styles/Certificate.css';
+import { certificates } from '../../data/certificates';
+import { useLanguage } from '../../context/LanguageContext';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
+import '../../styles/Certificate.css';
 
 const Certificate = () => {
   const [activeCert, setActiveCert] = useState(null);

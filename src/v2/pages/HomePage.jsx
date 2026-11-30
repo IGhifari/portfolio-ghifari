@@ -27,8 +27,8 @@ import InsightsSection from '../sections/InsightsSection';
 import ContactSection from '../sections/ContactSection';
 import '../styles/v2.css';
 
-const SeasonalEffects = lazy(() => import('@/components/SeasonalEffects'));
-const DeveloperTerminal = lazy(() => import('@/components/DeveloperTerminal'));
+const SeasonalEffects = lazy(() => import('@/shared/components/SeasonalEffects'));
+const DeveloperTerminal = lazy(() => import('@/shared/components/DeveloperTerminal'));
 const V2ChatAssistant = lazy(() => import('../components/layout/V2ChatAssistant'));
 const TechStackSection = lazy(() => import('../sections/TechStackSection'));
 const GithubActivityV2 = lazy(() => import('../sections/GithubActivitySection'));

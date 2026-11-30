@@ -10,10 +10,10 @@ import {
   FiClock,
   FiExternalLink,
 } from 'react-icons/fi';
-import { useLanguage } from '../context/LanguageContext';
-import { useFocusTrap } from '../hooks/useFocusTrap';
-import { RouterLink } from '../context/RouterContext';
-import { experiences } from '../data/experience';
+import { useLanguage } from '../../context/LanguageContext';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
+import { RouterLink } from '../../context/RouterContext';
+import { experiences } from '../../data/experience';
 
 const Experience = () => {
   const [activeCert, setActiveCert] = useState(null);

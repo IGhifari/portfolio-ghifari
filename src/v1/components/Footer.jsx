@@ -1,8 +1,8 @@
 import { FiArrowUp, FiGithub, FiLinkedin, FiInstagram, FiMail, FiBriefcase, FiBox } from 'react-icons/fi';
-import { RouterLink } from '../context/RouterContext';
+import { RouterLink } from '../../context/RouterContext';
 import LastUpdated from './LastUpdated';
-import { useLanguage } from '../context/LanguageContext';
-import { siteConfig, ENABLE_3D_GAME } from '../config/site';
+import { useLanguage } from '../../context/LanguageContext';
+import { siteConfig, ENABLE_3D_GAME } from '../../config/site';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();

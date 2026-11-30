@@ -45,7 +45,7 @@ test('STAGE 8B Sprint 1 — Critical & Keyboard Navigation Accessibility Fixes',
   // 2. CRIT-01: GitHub Activity Heatmap Roving TabIndex
   // ==========================================
   await t.test('2. CRIT-01 — GitHub Heatmap Roving TabIndex & Keyboard Traversal', async (t2) => {
-    const githubContent = fs.readFileSync(path.join(rootDir, 'src', 'components', 'GithubActivity.jsx'), 'utf-8');
+    const githubContent = fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'GithubActivity.jsx'), 'utf-8');
 
     await t2.test('ensures day cells use roving tabIndex (isFocused ? 0 : -1)', () => {
       // Must not have hardcoded tabIndex={0}
@@ -108,13 +108,13 @@ test('STAGE 8B Sprint 1 — Critical & Keyboard Navigation Accessibility Fixes',
   // ==========================================
   await t.test('3. HIGH-03 — Visible Focus Indicators across Interactive Elements', async (t2) => {
     const componentFiles = [
-      'src/components/Navbar.jsx',
-      'src/components/ChatAssistant.jsx',
-      'src/components/SoundButton.jsx',
-      'src/components/Contact.jsx',
-      'src/components/Profile.jsx',
-      'src/components/Project.jsx',
-      'src/components/RecruiterMode.jsx',
+      'src/v1/components/Navbar.jsx',
+      'src/v1/components/ChatAssistant.jsx',
+      'src/v1/components/SoundButton.jsx',
+      'src/v1/components/Contact.jsx',
+      'src/v1/components/Profile.jsx',
+      'src/v1/components/Project.jsx',
+      'src/v1/components/RecruiterMode.jsx',
     ];
 
     for (const relPath of componentFiles) {

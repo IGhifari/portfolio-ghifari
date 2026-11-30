@@ -8,10 +8,10 @@ import {
   FiAlertCircle,
   FiCornerDownRight,
 } from 'react-icons/fi';
-import { useLanguage } from '../context/LanguageContext';
-import { useFocusTrap } from '../hooks/useFocusTrap';
+import { useLanguage } from '../../context/LanguageContext';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 import LatticeLoader from './reactbits/LatticeLoader';
-import { siteConfig } from '../config/site';
+import { siteConfig } from '../../config/site';
 
 const MAX_INPUT_CHARS = 500;
 const MAX_HISTORY_TURNS = 6;

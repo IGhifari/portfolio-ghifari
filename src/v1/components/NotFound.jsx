@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { FiAlertCircle, FiArrowLeft, FiCompass } from 'react-icons/fi';
-import { useLanguage } from '../context/LanguageContext';
-import { RouterLink, useRouter } from '../context/RouterContext';
-import { updateDocumentMetadata } from '../utils/seo';
-import { siteConfig } from '../config/site';
+import { useLanguage } from '../../context/LanguageContext';
+import { RouterLink, useRouter } from '../../context/RouterContext';
+import { updateDocumentMetadata } from '../../utils/seo';
+import { siteConfig } from '../../config/site';
 
 const NotFound = () => {
   const { language } = useLanguage();

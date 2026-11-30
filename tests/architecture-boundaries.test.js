@@ -6,14 +6,13 @@ import path from 'node:path';
 const SRC_ROOT = path.resolve('src');
 
 /**
- * Explicitly documented cross-version feature components currently residing in
- * `src/components/` (kept at their existing paths to preserve legacy test paths
- * until a future `src/shared/components/` extraction).
+ * Explicitly documented cross-version feature components residing in
+ * `src/shared/components/` that V2 is permitted to import.
  */
 const ALLOWED_SHARED_COMPONENTS_FOR_V2 = new Set([
-  'components/SeasonalEffects.jsx',
-  'components/DeveloperTerminal.jsx',
-  'components/IdKitPlayground.jsx',
+  'shared/components/SeasonalEffects.jsx',
+  'shared/components/DeveloperTerminal.jsx',
+  'shared/components/IdKitPlayground.jsx',
 ]);
 
 const SHARED_INFRA_DIRS = new Set([
@@ -87,9 +86,9 @@ const buildDependencyGraph = () => {
 test('Phase 5 — V1 / V2 / Shared / Game Architectural Boundary Enforcement', async (t) => {
   const { edges, adjacency } = buildDependencyGraph();
 
-  await t.test('1. V1 components (src/components/) must NEVER import from V2 (src/v2/)', () => {
+  await t.test('1. V1 components (src/v1/) must NEVER import from V2 (src/v2/)', () => {
     const violations = edges.filter(
-      (e) => e.from.startsWith('components/') && e.to.startsWith('v2/')
+      (e) => e.from.startsWith('v1/') && e.to.startsWith('v2/')
     );
     assert.deepEqual(
       violations,
@@ -98,26 +97,27 @@ test('Phase 5 — V1 / V2 / Shared / Game Architectural Boundary Enforcement', a
     );
   });
 
-  await t.test('2. V2 modules (src/v2/) must NEVER import V1-only components', () => {
+  await t.test('2. V2 modules (src/v2/) must NEVER import V1-only components or unapproved shared components', () => {
     const violations = edges.filter(
       (e) =>
         e.from.startsWith('v2/') &&
-        e.to.startsWith('components/') &&
-        !ALLOWED_SHARED_COMPONENTS_FOR_V2.has(e.to)
+        (e.to.startsWith('v1/') ||
+          (e.to.startsWith('shared/components/') && !ALLOWED_SHARED_COMPONENTS_FOR_V2.has(e.to)))
     );
     assert.deepEqual(
       violations,
       [],
-      `Found forbidden V2 -> V1-only imports: ${JSON.stringify(violations)}`
+      `Found forbidden V2 -> V1-only/unapproved-shared imports: ${JSON.stringify(violations)}`
     );
   });
 
-  await t.test('3. Shared infrastructure (context, hooks, data, config, utils, services) must NEVER import V1, V2, or Game modules', () => {
+  await t.test('3. Shared infrastructure and shared components must NEVER import V1, V2, or Game modules', () => {
     const violations = edges.filter((e) => {
       const fromTop = e.from.split('/')[0];
-      if (!SHARED_INFRA_DIRS.has(fromTop)) return false;
+      const isShared = SHARED_INFRA_DIRS.has(fromTop) || e.from.startsWith('shared/');
+      if (!isShared) return false;
       return (
-        e.to.startsWith('components/') ||
+        e.to.startsWith('v1/') ||
         e.to.startsWith('v2/') ||
         e.to.startsWith('game/')
       );
@@ -133,7 +133,7 @@ test('Phase 5 — V1 / V2 / Shared / Game Architectural Boundary Enforcement', a
     const violations = edges.filter(
       (e) =>
         e.from.startsWith('game/') &&
-        (e.to.startsWith('components/') || e.to.startsWith('v2/'))
+        (e.to.startsWith('v1/') || e.to.startsWith('v2/'))
     );
     assert.deepEqual(
       violations,
