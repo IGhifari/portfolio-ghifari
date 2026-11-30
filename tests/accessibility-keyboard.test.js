@@ -114,6 +114,11 @@ test('STAGE 8B Sprint 1 — Critical & Keyboard Navigation Accessibility Fixes',
     const componentFiles = [
       'src/v1/components/Navbar.jsx',
       'src/v1/components/ChatAssistant.jsx',
+      ...fs
+        .readdirSync(path.join(rootDir, 'src', 'v1', 'components', 'chat-assistant'))
+        .filter((f) => f.endsWith('.jsx'))
+        .sort()
+        .map((f) => `src/v1/components/chat-assistant/${f}`),
       'src/v1/components/SoundButton.jsx',
       'src/v1/components/Contact.jsx',
       'src/v1/components/Profile.jsx',

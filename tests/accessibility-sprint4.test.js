@@ -126,7 +126,11 @@ test('STAGE 8B Sprint 4 — Final Accessibility Regression & Low Findings Valida
   // 4. LOW-04: Chat Assistant Heading Hierarchy
   // ==========================================
   await t.test('4. LOW-04 — ChatAssistant Heading Hierarchy Isolation', async (t2) => {
-    const chatContent = readNormalized('src/v1/components/ChatAssistant.jsx');
+    const chatDir = path.join(rootDir, 'src', 'v1', 'components', 'chat-assistant');
+    const chatContent = [
+      readNormalized('src/v1/components/ChatAssistant.jsx'),
+      ...fs.readdirSync(chatDir).sort().map((f) => readNormalized(`src/v1/components/chat-assistant/${f}`)),
+    ].join('\n');
 
     await t2.test('ChatAssistant does NOT render conflicting <h2> element in document flow', () => {
       assert.ok(

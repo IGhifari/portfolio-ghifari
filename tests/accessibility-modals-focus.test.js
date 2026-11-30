@@ -146,7 +146,11 @@ test('STAGE 8B Sprint 2 — Modal & Drawer Focus Management (HIGH-02)', async (t
   // 4. Component Audits: Chat Assistant Panel
   // ==========================================
   await t.test('4. Chat Assistant Focus Management (src/v1/components/ChatAssistant.jsx)', () => {
-    const content = fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'ChatAssistant.jsx'), 'utf-8');
+    const chatDir = path.join(rootDir, 'src', 'v1', 'components', 'chat-assistant');
+    const content = [
+      fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'ChatAssistant.jsx'), 'utf-8'),
+      ...fs.readdirSync(chatDir).sort().map((f) => fs.readFileSync(path.join(chatDir, f), 'utf-8')),
+    ].join('\n');
 
     assert.ok(content.includes('useFocusTrap'), 'ChatAssistant.jsx must import and use useFocusTrap');
     assert.ok(content.includes('role="dialog"'), 'Chat panel must have role="dialog"');

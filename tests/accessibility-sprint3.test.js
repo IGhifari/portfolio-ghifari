@@ -43,7 +43,11 @@ test('STAGE 8B Sprint 3 — Touch Targets, Reduced Motion, Contrast & Semantic C
     });
 
     await t2.test('ChatAssistant controls have expanded touch targets', () => {
-      const content = fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'ChatAssistant.jsx'), 'utf-8');
+      const chatDir = path.join(rootDir, 'src', 'v1', 'components', 'chat-assistant');
+      const content = [
+        fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'ChatAssistant.jsx'), 'utf-8'),
+        ...fs.readdirSync(chatDir).sort().map((f) => fs.readFileSync(path.join(chatDir, f), 'utf-8')),
+      ].join('\n');
 
       assert.ok(content.includes('id="chatbot-close-btn"'), 'Chat close button exists');
       assert.ok(content.includes('after:min-w-[44px] after:min-h-[44px]'), 'ChatAssistant close/send buttons must expand hit area to >= 44px');
