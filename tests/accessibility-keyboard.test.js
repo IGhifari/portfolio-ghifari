@@ -119,6 +119,11 @@ test('STAGE 8B Sprint 1 — Critical & Keyboard Navigation Accessibility Fixes',
       'src/v1/components/Profile.jsx',
       'src/v1/components/Project.jsx',
       'src/v1/components/RecruiterMode.jsx',
+      ...fs
+        .readdirSync(path.join(rootDir, 'src', 'v1', 'components', 'recruiter-mode'))
+        .filter((f) => f.endsWith('.jsx'))
+        .sort()
+        .map((f) => `src/v1/components/recruiter-mode/${f}`),
     ];
 
     for (const relPath of componentFiles) {

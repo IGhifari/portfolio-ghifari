@@ -74,7 +74,11 @@ test('STAGE 8B Sprint 4 — Final Accessibility Regression & Low Findings Valida
     });
 
     await t2.test('RecruiterMode.jsx external links provide accessible new-tab notice', () => {
-      const recruiter = readNormalized('src/v1/components/RecruiterMode.jsx');
+      const recruiterDir = path.join(rootDir, 'src', 'v1', 'components', 'recruiter-mode');
+      const recruiter = [
+        readNormalized('src/v1/components/RecruiterMode.jsx'),
+        ...fs.readdirSync(recruiterDir).sort().map((f) => readNormalized(`src/v1/components/recruiter-mode/${f}`)),
+      ].join('\n');
       assert.ok(recruiter.includes("t('nav.opensNewTab')"), 'RecruiterMode.jsx must use nav.opensNewTab');
     });
 
