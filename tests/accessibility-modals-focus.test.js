@@ -113,8 +113,8 @@ test('STAGE 8B Sprint 2 — Modal & Drawer Focus Management (HIGH-02)', async (t
   // ==========================================
   // 2. Component Audits: Certificate Modal
   // ==========================================
-  await t.test('2. Certificate Modal Focus Management (src/components/Certificate.jsx)', () => {
-    const content = fs.readFileSync(path.join(rootDir, 'src', 'components', 'Certificate.jsx'), 'utf-8');
+  await t.test('2. Certificate Modal Focus Management (src/v1/components/Certificate.jsx)', () => {
+    const content = fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'Certificate.jsx'), 'utf-8');
 
     assert.ok(content.includes('useFocusTrap'), 'Certificate.jsx must import and use useFocusTrap');
     assert.ok(content.includes('role="dialog"'), 'Certificate modal must have role="dialog"');
@@ -128,9 +128,9 @@ test('STAGE 8B Sprint 2 — Modal & Drawer Focus Management (HIGH-02)', async (t
   // ==========================================
   // 3. Component Audits: Developer Terminal
   // ==========================================
-  await t.test('3. Developer Terminal Focus Management (src/components/DeveloperTerminal.jsx)', () => {
-    const termContent = fs.readFileSync(path.join(rootDir, 'src', 'components', 'DeveloperTerminal.jsx'), 'utf-8');
-    const profContent = fs.readFileSync(path.join(rootDir, 'src', 'components', 'Profile.jsx'), 'utf-8');
+  await t.test('3. Developer Terminal Focus Management (src/shared/components/DeveloperTerminal.jsx)', () => {
+    const termContent = fs.readFileSync(path.join(rootDir, 'src', 'shared', 'components', 'DeveloperTerminal.jsx'), 'utf-8');
+    const profContent = fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'Profile.jsx'), 'utf-8');
 
     assert.ok(termContent.includes('useFocusTrap'), 'DeveloperTerminal.jsx must import and use useFocusTrap');
     assert.ok(termContent.includes('role="dialog"'), 'Terminal overlay must have role="dialog"');
@@ -145,8 +145,12 @@ test('STAGE 8B Sprint 2 — Modal & Drawer Focus Management (HIGH-02)', async (t
   // ==========================================
   // 4. Component Audits: Chat Assistant Panel
   // ==========================================
-  await t.test('4. Chat Assistant Focus Management (src/components/ChatAssistant.jsx)', () => {
-    const content = fs.readFileSync(path.join(rootDir, 'src', 'components', 'ChatAssistant.jsx'), 'utf-8');
+  await t.test('4. Chat Assistant Focus Management (src/v1/components/ChatAssistant.jsx)', () => {
+    const chatDir = path.join(rootDir, 'src', 'v1', 'components', 'chat-assistant');
+    const content = [
+      fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'ChatAssistant.jsx'), 'utf-8'),
+      ...fs.readdirSync(chatDir).sort().map((f) => fs.readFileSync(path.join(chatDir, f), 'utf-8')),
+    ].join('\n');
 
     assert.ok(content.includes('useFocusTrap'), 'ChatAssistant.jsx must import and use useFocusTrap');
     assert.ok(content.includes('role="dialog"'), 'Chat panel must have role="dialog"');
@@ -162,8 +166,8 @@ test('STAGE 8B Sprint 2 — Modal & Drawer Focus Management (HIGH-02)', async (t
   // ==========================================
   // 5. Component Audits: Mobile Navbar Drawer
   // ==========================================
-  await t.test('5. Mobile Navbar Drawer Focus Management (src/components/Navbar.jsx)', () => {
-    const content = fs.readFileSync(path.join(rootDir, 'src', 'components', 'Navbar.jsx'), 'utf-8');
+  await t.test('5. Mobile Navbar Drawer Focus Management (src/v1/components/Navbar.jsx)', () => {
+    const content = fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'Navbar.jsx'), 'utf-8');
 
     assert.ok(content.includes('useFocusTrap'), 'Navbar.jsx must import and use useFocusTrap');
     assert.ok(content.includes('id="mobile-nav-drawer"'), 'Mobile drawer must have id="mobile-nav-drawer"');
@@ -179,8 +183,8 @@ test('STAGE 8B Sprint 2 — Modal & Drawer Focus Management (HIGH-02)', async (t
   // ==========================================
   // 6. Component Audits: Project Detail Modal
   // ==========================================
-  await t.test('6. Project Case Study Detail Modal (src/components/Project.jsx)', () => {
-    const content = fs.readFileSync(path.join(rootDir, 'src', 'components', 'Project.jsx'), 'utf-8');
+  await t.test('6. Project Case Study Detail Modal (src/v1/components/Project.jsx)', () => {
+    const content = fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'Project.jsx'), 'utf-8');
 
     assert.ok(content.includes('useFocusTrap'), 'Project.jsx must import and use useFocusTrap');
     assert.ok(content.includes('role="dialog"'), 'Project modal must have role="dialog"');
@@ -194,8 +198,8 @@ test('STAGE 8B Sprint 2 — Modal & Drawer Focus Management (HIGH-02)', async (t
   // ==========================================
   // 7. Component Audits: Experience Certificate Modal
   // ==========================================
-  await t.test('7. Work Experience Certificate Modal (src/components/Experience.jsx)', () => {
-    const content = fs.readFileSync(path.join(rootDir, 'src', 'components', 'Experience.jsx'), 'utf-8');
+  await t.test('7. Work Experience Certificate Modal (src/v1/components/Experience.jsx)', () => {
+    const content = fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'Experience.jsx'), 'utf-8');
 
     assert.ok(content.includes('useFocusTrap'), 'Experience.jsx must import and use useFocusTrap');
     assert.ok(content.includes('role="dialog"'), 'Experience cert modal must have role="dialog"');

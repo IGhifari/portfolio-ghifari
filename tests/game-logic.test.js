@@ -294,7 +294,7 @@ describe('3D Exploration Game Logic, Physics & Routing Test Suite', () => {
     assert.equal(onlyRunner.length, 1);
     assert.equal(onlyRunner[0].id, 'runner');
 
-    const navbarSource = fs.readFileSync(path.join(rootDir, 'src', 'components', 'Navbar.jsx'), 'utf-8');
+    const navbarSource = fs.readFileSync(path.join(rootDir, 'src', 'v1', 'components', 'Navbar.jsx'), 'utf-8');
     assert.ok(navbarSource.includes('/play/explore'), 'Navbar 3D World button must navigate directly to /play/explore');
     assert.ok(navbarSource.includes('/en/play/explore'), 'Navbar EN 3D World button must navigate directly to /en/play/explore');
 

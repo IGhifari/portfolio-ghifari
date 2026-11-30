@@ -16,7 +16,7 @@ import { useV2TransitionState } from '../components/motion/openingState';
 
 const DETAIL_EASE = [0.22, 1, 0.36, 1];
 
-const IdKitPlayground = lazy(() => import('@/components/IdKitPlayground'));
+const IdKitPlayground = lazy(() => import('@/shared/components/IdKitPlayground'));
 
 /**
  * Downward Scroll Parallax Image Box (Exact `/works/arjuna` `inset: -90px 0 0` downward translate)

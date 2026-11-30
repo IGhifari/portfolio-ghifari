@@ -58,38 +58,46 @@ test('STAGE 8B Sprint 4 — Final Accessibility Regression & Low Findings Valida
     });
 
     await t2.test('Profile.jsx external links provide accessible new-tab notice', () => {
-      const profile = readNormalized('src/components/Profile.jsx');
+      const profile = readNormalized('src/v1/components/Profile.jsx');
       assert.ok(profile.includes("t('nav.opensNewTab')"), 'Profile.jsx must use nav.opensNewTab');
       assert.ok(profile.includes('sr-only'), 'Profile.jsx must include sr-only notice');
     });
 
     await t2.test('Navbar.jsx CV download provides accessible new-tab notice', () => {
-      const navbar = readNormalized('src/components/Navbar.jsx');
+      const navbar = readNormalized('src/v1/components/Navbar.jsx');
       assert.ok(navbar.includes("t('nav.opensNewTab')"), 'Navbar.jsx must use nav.opensNewTab');
     });
 
     await t2.test('Project.jsx external repository and demo links provide accessible new-tab notice', () => {
-      const project = readNormalized('src/components/Project.jsx');
+      const project = readNormalized('src/v1/components/Project.jsx');
       assert.ok(project.includes("t('nav.opensNewTab')"), 'Project.jsx must use nav.opensNewTab');
     });
 
     await t2.test('RecruiterMode.jsx external links provide accessible new-tab notice', () => {
-      const recruiter = readNormalized('src/components/RecruiterMode.jsx');
+      const recruiterDir = path.join(rootDir, 'src', 'v1', 'components', 'recruiter-mode');
+      const recruiter = [
+        readNormalized('src/v1/components/RecruiterMode.jsx'),
+        ...fs.readdirSync(recruiterDir).sort().map((f) => readNormalized(`src/v1/components/recruiter-mode/${f}`)),
+      ].join('\n');
       assert.ok(recruiter.includes("t('nav.opensNewTab')"), 'RecruiterMode.jsx must use nav.opensNewTab');
     });
 
     await t2.test('CaseStudyDetail.jsx and CaseStudyList.jsx include new-tab notices', () => {
-      const csDetail = readNormalized('src/components/CaseStudyDetail.jsx');
-      const csList = readNormalized('src/components/CaseStudyList.jsx');
+      const csDetail = readNormalized('src/v1/components/CaseStudyDetail.jsx');
+      const csList = readNormalized('src/v1/components/CaseStudyList.jsx');
       assert.ok(csDetail.includes("t('nav.opensNewTab')"), 'CaseStudyDetail.jsx must use nav.opensNewTab');
       assert.ok(csList.includes("t('nav.opensNewTab')"), 'CaseStudyList.jsx must use nav.opensNewTab');
     });
 
     await t2.test('DeveloperTerminal.jsx, Certificate.jsx, GithubActivity.jsx, and Footer.jsx include new-tab notices', () => {
-      const term = readNormalized('src/components/DeveloperTerminal.jsx');
-      const cert = readNormalized('src/components/Certificate.jsx');
-      const github = readNormalized('src/components/GithubActivity.jsx');
-      const footer = readNormalized('src/components/Footer.jsx');
+      const term = readNormalized('src/shared/components/DeveloperTerminal.jsx');
+      const cert = readNormalized('src/v1/components/Certificate.jsx');
+      const githubDir = path.join(rootDir, 'src', 'v1', 'components', 'github-activity');
+      const github = [
+        readNormalized('src/v1/components/GithubActivity.jsx'),
+        ...fs.readdirSync(githubDir).sort().map((f) => readNormalized(`src/v1/components/github-activity/${f}`)),
+      ].join('\n');
+      const footer = readNormalized('src/v1/components/Footer.jsx');
 
       assert.ok(term.includes("t('nav.opensNewTab')"), 'DeveloperTerminal.jsx must use nav.opensNewTab');
       assert.ok(cert.includes("t('nav.opensNewTab')"), 'Certificate.jsx must use nav.opensNewTab');
@@ -102,7 +110,7 @@ test('STAGE 8B Sprint 4 — Final Accessibility Regression & Low Findings Valida
   // 3. LOW-03: aria-live Search Results in CaseStudyList.jsx
   // ==========================================
   await t.test('3. LOW-03 — CaseStudyList Search Results Live Announcement', async (t2) => {
-    const listContent = readNormalized('src/components/CaseStudyList.jsx');
+    const listContent = readNormalized('src/v1/components/CaseStudyList.jsx');
 
     await t2.test('confirms role="status" and aria-live="polite" on results counter', () => {
       assert.ok(listContent.includes('role="status"'), 'CaseStudyList must have role="status"');
@@ -118,7 +126,11 @@ test('STAGE 8B Sprint 4 — Final Accessibility Regression & Low Findings Valida
   // 4. LOW-04: Chat Assistant Heading Hierarchy
   // ==========================================
   await t.test('4. LOW-04 — ChatAssistant Heading Hierarchy Isolation', async (t2) => {
-    const chatContent = readNormalized('src/components/ChatAssistant.jsx');
+    const chatDir = path.join(rootDir, 'src', 'v1', 'components', 'chat-assistant');
+    const chatContent = [
+      readNormalized('src/v1/components/ChatAssistant.jsx'),
+      ...fs.readdirSync(chatDir).sort().map((f) => readNormalized(`src/v1/components/chat-assistant/${f}`)),
+    ].join('\n');
 
     await t2.test('ChatAssistant does NOT render conflicting <h2> element in document flow', () => {
       assert.ok(
