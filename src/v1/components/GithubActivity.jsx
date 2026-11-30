@@ -251,7 +251,7 @@ const GithubActivity = () => {
           LOADING SKELETON STATE
           ================================================== */}
       {loading && !profile && (
-        <div className="space-y-6 animate-pulse" aria-busy="true" aria-label={t('github.loading')}>
+        <div className="space-y-6 v1-animate-pulse" aria-busy="true" aria-label={t('github.loading')}>
           {/* Overview Bento Grid Skeleton */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div className="lg:col-span-7 bg-[var(--surface-muted)] border border-[var(--border-subtle)] rounded-xl p-6 sm:p-7 space-y-4">
@@ -488,7 +488,7 @@ const GithubActivity = () => {
                   <span className="font-mono text-[10px] uppercase tracking-wider font-semibold">
                     {t('github.stats.currentStreak')}
                   </span>
-                  <FiZap size={15} className={stats.currentStreak > 0 ? 'text-amber-400 animate-pulse' : 'text-[var(--text-muted)]'} aria-hidden="true" />
+                  <FiZap size={15} className={stats.currentStreak > 0 ? 'text-amber-400 v1-animate-pulse' : 'text-[var(--text-muted)]'} aria-hidden="true" />
                 </div>
                 <div className="mt-4">
                   <div className="font-grotesk font-black text-2xl sm:text-3xl text-[var(--text-primary)] tracking-tight">
@@ -567,7 +567,7 @@ const GithubActivity = () => {
               </div>
 
               <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[var(--surface-muted)] border border-[var(--border-subtle)] font-mono text-[10px] text-[var(--github-accent)] font-semibold">
-                <span className="w-1.5 h-1.5 rounded-full bg-[var(--github-accent)] animate-pulse" aria-hidden="true" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--github-accent)] v1-animate-pulse" aria-hidden="true" />
                 <span>
                   {contributions?.total || initialContributionsData.total} {t('github.totalContributionsLabel')}
                 </span>
@@ -651,7 +651,7 @@ const GithubActivity = () => {
                 <div className="min-h-[2rem] flex items-center">
                   {hoveredDay ? (
                     <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[var(--surface-alt)] border border-[var(--border)] text-[var(--text-primary)] font-mono text-xs font-semibold shadow-sm">
-                      <span className="w-2 h-2 rounded-full bg-[var(--github-accent)] animate-pulse" aria-hidden="true" />
+                      <span className="w-2 h-2 rounded-full bg-[var(--github-accent)] v1-animate-pulse" aria-hidden="true" />
                       <span>{formatDayTooltip(hoveredDay)}</span>
                     </div>
                   ) : (

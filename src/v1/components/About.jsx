@@ -64,7 +64,7 @@ const About = () => {
               <div className="flex items-center justify-between">
                 <span className="text-[var(--text-muted)]">{t('about.metaStatusLabel')}</span>
                 <span className="inline-flex items-center gap-1.5 text-emerald-500">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 v1-animate-pulse" />
                   {t('about.metaStatusValue')}
                 </span>
               </div>

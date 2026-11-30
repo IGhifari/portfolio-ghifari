@@ -450,7 +450,7 @@ const Contact = () => {
               {t('contact.reachBadge')}
             </span>
             <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-emerald-500">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 v1-animate-pulse" />
               {t('contact.availableBadge')}
             </span>
           </div>

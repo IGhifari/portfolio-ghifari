@@ -83,9 +83,9 @@ const SoundButton = () => {
                     >
                         {isPlaying ? (
                             <div className="flex items-center gap-[2px] h-3">
-                                <span className="w-[2px] h-full bg-[var(--accent)] animate-pulse motion-reduce:animate-none" />
-                                <span className="w-[2px] h-2 bg-[var(--accent)] animate-pulse delay-75 motion-reduce:animate-none" />
-                                <span className="w-[2px] h-full bg-[var(--accent)] animate-pulse delay-150 motion-reduce:animate-none" />
+                                <span className="w-[2px] h-full bg-[var(--accent)] v1-animate-pulse motion-reduce:animate-none" />
+                                <span className="w-[2px] h-2 bg-[var(--accent)] v1-animate-pulse delay-75 motion-reduce:animate-none" />
+                                <span className="w-[2px] h-full bg-[var(--accent)] v1-animate-pulse delay-150 motion-reduce:animate-none" />
                             </div>
                         ) : (
                             <FiMusic size={14} />

@@ -156,7 +156,7 @@ const Profile = () => {
             <motion.div {...getMotionProps(0.05, -8)}>
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--surface-muted)]/90 backdrop-blur-md text-[11px] font-mono tracking-wider text-[var(--text-secondary)]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 v1-animate-pulse" />
                   <span>{t('hero.available')}</span>
                 </div>
 
@@ -294,7 +294,7 @@ const Profile = () => {
                   title={t('terminal.invokeHint')}
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="text-[var(--accent)] font-mono text-sm sm:text-base font-bold animate-pulse" aria-hidden="true">
+                    <span className="text-[var(--accent)] font-mono text-sm sm:text-base font-bold v1-animate-pulse" aria-hidden="true">
                       _
                     </span>
                     <span className="font-mono text-xs tracking-[0.2em] uppercase font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">

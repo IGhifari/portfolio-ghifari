@@ -219,7 +219,7 @@ const Skills = () => {
                         </span>
                         {skill.highlight && (
                           <span
-                            className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] ring-2 ring-[var(--accent)]/30 animate-pulse"
+                            className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] ring-2 ring-[var(--accent)]/30 v1-animate-pulse"
                             title={t('stack.coreTech')}
                             aria-hidden="true"
                           />
