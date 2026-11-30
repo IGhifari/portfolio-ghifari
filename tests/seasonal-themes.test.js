@@ -160,7 +160,7 @@ describe('Major Seasonal Events Theme System Test Suite', () => {
     const fxSource = fs.readFileSync(path.join(rootDir, 'src', 'shared', 'components', 'SeasonalEffects.jsx'), 'utf-8');
     assert.ok(fxSource.includes('!season?.isSeasonalActive'), 'Effects must render null in default months');
 
-    const fxCss = fs.readFileSync(path.join(rootDir, 'src', 'styles', 'SeasonalEffects.css'), 'utf-8');
+    const fxCss = fs.readFileSync(path.join(rootDir, 'src', 'shared', 'components', 'SeasonalEffects.css'), 'utf-8');
     assert.ok(fxCss.includes('prefers-reduced-motion: reduce'));
     assert.ok(fxCss.includes('animation-play-state: paused !important'));
     assert.ok(fxCss.includes('pointer-events: none'));

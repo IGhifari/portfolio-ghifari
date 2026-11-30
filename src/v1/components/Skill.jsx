@@ -36,7 +36,7 @@ import { FiCpu, FiPackage } from 'react-icons/fi';
 import { useLanguage } from '../../context/LanguageContext';
 import { techCategoriesData } from '../../data/skills';
 import LogoLoop from './reactbits/LogoLoop';
-import '../../styles/Skill.css';
+import './Skill.css';
 
 
 const techLogos = [

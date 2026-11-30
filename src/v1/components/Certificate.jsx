@@ -4,7 +4,7 @@ import { FiAward, FiMaximize2, FiX, FiExternalLink, FiCalendar } from 'react-ico
 import { certificates } from '../../data/certificates';
 import { useLanguage } from '../../context/LanguageContext';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
-import '../../styles/Certificate.css';
+import './Certificate.css';
 
 const Certificate = () => {
   const [activeCert, setActiveCert] = useState(null);

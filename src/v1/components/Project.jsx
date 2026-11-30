@@ -9,7 +9,7 @@ import { RouterLink } from '../../context/RouterContext';
 import ProjectMasonryCard from './project/ProjectMasonryCard';
 import ProjectArchiveCard from './project/ProjectArchiveCard';
 import ProjectModalContent from './project/ProjectModalContent';
-import '../../styles/Project.css';
+import './Project.css';
 
 const CATEGORY_KEYS = ['all', 'fullstack', 'webapp', 'library', 'game'];
 

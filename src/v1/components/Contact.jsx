@@ -23,7 +23,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { directEmail, contactChannelsData } from '../../data/contact';
 import { validateContactForm } from '../../utils/contactValidation.js';
 import { siteConfig } from '../../config/site';
-import '../../styles/Contact.css';
+import './Contact.css';
 
 const channelIconsByKey = {
   github: <IoLogoGithub size={18} aria-hidden="true" />,
