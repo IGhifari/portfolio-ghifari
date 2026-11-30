@@ -5,20 +5,16 @@ import * as THREE from 'three';
 
 import {
   ANCHORS,
-  BAND_BEND,
-  BAND_COLUMNS,
   BEVEL,
   CLAMP_BODY,
   EYELET_RADIUS,
   FACE_WIDTH,
   FINISHES,
-  FLIP_SPIN,
   FOIL_FRAGMENT_BODY,
   FOIL_FRAGMENT_HEAD,
   FOIL_VERTEX_BODY,
   FOIL_VERTEX_HEAD,
   FOV,
-  JOINTS,
   METALS,
   RING_RADIUS,
   RING_TUBE,
@@ -48,6 +44,8 @@ import {
   placeHanging,
   stepSimulation,
 } from './lanyard/lanyardPhysics';
+import { createBandUpdater, createPhysicsParams } from './lanyard/lanyardBandRenderer';
+import { attachLanyardPointer } from './lanyard/lanyardPointer';
 
 const Lanyard = ({
   frontImage,
@@ -222,10 +220,6 @@ const Lanyard = ({
     scene.add(clampGroup);
 
     const sim = createSimulation();
-    const controls = [];
-    const mouth = new THREE.Vector3();
-    const tuck = new THREE.Vector3();
-    const curve = new THREE.CatmullRomCurve3(controls, false, 'centripetal');
     const view = { width: 1, height: 1 };
     let layout = cardLayout('portrait', 0.3);
     let applied = {};
@@ -237,8 +231,6 @@ const Lanyard = ({
     let visible = true;
     let alive = true;
     let placed = false;
-    let hovering = false;
-    let press = null;
     let imageToken = 0;
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
@@ -379,122 +371,13 @@ const Lanyard = ({
       start();
     };
 
-    const points = Array.from({ length: SAMPLES }, () => new THREE.Vector3());
-    const sides = Array.from({ length: SAMPLES }, () => new THREE.Vector3());
-    const bends = BAND_BEND.map(angle => [Math.cos(angle), Math.sin(angle)]);
-    const work = {
-      tangent: new THREE.Vector3(),
-      toCamera: new THREE.Vector3(),
-      basis: new THREE.Matrix4(),
-      up: new THREE.Vector3(),
-      across: new THREE.Vector3(),
-      facing: new THREE.Vector3(),
-      end: new THREE.Vector3()
-    };
-    const scratch = {
-      a: new THREE.Vector3(),
-      b: new THREE.Vector3(),
-      c: new THREE.Vector3()
-    };
-
-    const updateBand = () => {
-      const hang = sim.nodes[JOINTS];
-      const reach = EYELET_RADIUS + CLAMP_BODY + 0.05;
-      let guide = JOINTS - 1;
-      while (guide > 0 && sim.nodes[guide].distanceTo(hang) < reach * 1.1) guide--;
-      const axis = work.up.subVectors(sim.nodes[guide], hang);
-      if (axis.lengthSq() < 1e-8) axis.set(0, 1, 0).applyQuaternion(sim.body.quaternion);
-      axis.normalize();
-      mouth.copy(hang).addScaledVector(axis, reach);
-      tuck.copy(hang).addScaledVector(axis, EYELET_RADIUS + CLAMP_BODY * 0.35);
-      controls.length = 0;
-      for (let i = 0; i <= guide; i++) controls.push(sim.nodes[i]);
-      controls.push(mouth, tuck);
-      curve.updateArcLengths();
-      for (let i = 0; i < SAMPLES; i++) curve.getPointAt(i / (SAMPLES - 1), points[i]);
-      const length = curve.getLength();
-      const held = 1 - mouth.distanceTo(tuck) / Math.max(length, 0.001);
-      const position = bandGeometry.getAttribute('position');
-      const normal = bandGeometry.getAttribute('normal');
-      const uv = bandGeometry.getAttribute('uv');
-      const columns = BAND_COLUMNS.length;
-      const restLength = sim.rest * JOINTS;
-      const repeats = restLength / (strapScale * tileRatio);
-      const width = strapScale / Math.pow(Math.max(1, length / Math.max(restLength, 0.001)), 0.35);
-      const { tangent, toCamera, across, facing } = work;
-      for (let i = 0; i < SAMPLES; i++) {
-        tangent.subVectors(points[Math.min(SAMPLES - 1, i + 1)], points[Math.max(0, i - 1)]);
-        if (tangent.lengthSq() < 1e-12) tangent.set(0, -1, 0);
-        tangent.normalize();
-        toCamera.subVectors(camera.position, points[i]).normalize();
-        const side = sides[i].crossVectors(toCamera, tangent);
-        if (side.lengthSq() < 1e-10) side.copy(i > 0 ? sides[i - 1] : scratch.a.set(1, 0, 0));
-        side.normalize();
-        if (i > 0 && side.dot(sides[i - 1]) < 0) side.negate();
-        const angle = -sim.twist * Math.pow(Math.min(1, i / (SAMPLES - 1) / held), 1.3);
-        facing.crossVectors(tangent, side);
-        across.copy(side).multiplyScalar(Math.cos(angle)).addScaledVector(facing, Math.sin(angle));
-        facing.crossVectors(tangent, across);
-        const p = points[i];
-        const v = (1 - i / (SAMPLES - 1)) * repeats;
-        for (let c = 0; c < columns; c++) {
-          const k = i * columns + c;
-          const offset = (BAND_COLUMNS[c] - 0.5) * width;
-          const [bendCos, bendSin] = bends[c];
-          position.setXYZ(k, p.x + across.x * offset, p.y + across.y * offset, p.z + across.z * offset);
-          normal.setXYZ(
-            k,
-            facing.x * bendCos + across.x * bendSin,
-            facing.y * bendCos + across.y * bendSin,
-            facing.z * bendCos + across.z * bendSin
-          );
-          uv.setXY(k, BAND_COLUMNS[c], v);
-        }
-      }
-      work.end.copy(across);
-      position.needsUpdate = true;
-      normal.needsUpdate = true;
-      uv.needsUpdate = true;
-
-      across.copy(work.end).addScaledVector(axis, -work.end.dot(axis)).normalize();
-      facing.crossVectors(across, axis).normalize();
-      work.basis.makeBasis(across, axis, facing);
-      clampGroup.quaternion.setFromRotationMatrix(work.basis);
-      clampGroup.position.copy(hang);
-    };
+    const updateBand = createBandUpdater({ sim, camera, bandGeometry, clampGroup });
 
     const render = () => {
       cardGroup.position.copy(sim.body.position);
       cardGroup.quaternion.copy(sim.body.quaternion);
-      updateBand();
+      updateBand(strapScale, tileRatio);
       renderer.render(scene, camera);
-    };
-
-    const physics = () => {
-      const s = settingsRef.current;
-      const gravity = 40 * clamp(s.gravity, 0, 3);
-      const weight = Math.max(gravity, 20);
-      const springy = clamp(s.elasticity, 0, 1);
-      const settle = clamp(s.damping, 0, 1);
-      return {
-        gravity,
-        hold: weight * mix(2.2, 5.5, springy),
-        stiffness: weight * 10 * JOINTS,
-        spring: weight * mix(0.1, 0.4, springy) * JOINTS,
-        bandDamping: weight * mix(0.3, 0.08, springy) * JOINTS,
-        linearDrag: 0.25 * Math.pow(16, settle),
-        angularDrag: 0.5 * Math.pow(12, settle),
-        air: 0.15,
-        broadside: 0.5,
-        spinAir: 0.03,
-        nodeDrag: 2,
-        nodeAir: 0.2,
-        twist: 30,
-        twistDamping: 3,
-        grip: 40,
-        gripDamping: 6,
-        breeze: reducedMotion ? 0 : clamp(s.breeze, 0, 1)
-      };
     };
 
     const tick = (now) => {
@@ -503,7 +386,7 @@ const Lanyard = ({
       const dt = Math.min(1 / 30, Math.max(1 / 240, (now - last) / 1000));
       last = now;
       time += dt;
-      const current = physics();
+      const current = createPhysicsParams(settingsRef.current, reducedMotion);
       stepSimulation(sim, dt, current, time);
       const body = sim.body;
       if (!Number.isFinite(body.position.x + body.position.y + body.position.z + body.quaternion.w)) {
@@ -522,101 +405,16 @@ const Lanyard = ({
       raf = requestAnimationFrame(tick);
     };
 
-    const raycaster = new THREE.Raycaster();
-    const pointer = new THREE.Vector2();
-
-    const toPointer = (event) => {
-      const rect = canvas.getBoundingClientRect();
-      pointer.set(
-        ((event.clientX - rect.left) / rect.width) * 2 - 1,
-        -((event.clientY - rect.top) / rect.height) * 2 + 1
-      );
-      raycaster.setFromCamera(pointer, camera);
-    };
-
-    const pickCard = () => {
-      cardGroup.updateMatrixWorld();
-      const hits = raycaster.intersectObjects([bodyMesh, frontMesh, backMesh], false);
-      return hits[0] || null;
-    };
-
-    const setCursor = (value) => {
-      if (canvas.style.cursor !== value) canvas.style.cursor = value;
-      const shouldCapture = Boolean(value) || Boolean(sim.grab);
-      const nextPointerEvents = shouldCapture ? 'auto' : 'none';
-      if (canvas.style.pointerEvents !== nextPointerEvents) {
-        canvas.style.pointerEvents = nextPointerEvents;
-      }
-    };
-
-    const flip = (point) => {
-      const body = sim.body;
-      const up = scratch.a.set(0, 1, 0).applyQuaternion(body.quaternion);
-      let direction = sim.turn > 0 ? -1 : 1;
-      if (sim.turn === 0) {
-        const away = scratch.c.subVectors(point, camera.position).normalize();
-        direction = scratch.b.subVectors(point, body.position).cross(away).dot(up) < 0 ? -1 : 1;
-      }
-      sim.turn = sim.turn === 0 ? Math.PI * direction : 0;
-      body.angular.addScaledVector(up, FLIP_SPIN * direction);
-    };
-
-    const onPointerDown = (event) => {
-      if (!settingsRef.current.interactive || event.button > 0) return;
-      toPointer(event);
-      const hit = pickCard();
-      if (!hit) return;
-      sim.grab = {
-        local: hit.point.clone().sub(sim.body.position).applyQuaternion(sim.body.quaternion.clone().invert()),
-        rotation: sim.body.quaternion.clone(),
-        reach: hit.distance,
-        from: hit.point.clone(),
-        target: hit.point.clone()
-      };
-      press = { x: event.clientX, y: event.clientY, time: performance.now(), point: hit.point.clone() };
-      canvas.setPointerCapture?.(event.pointerId);
-      setCursor('grabbing');
-      event.preventDefault();
-      start();
-    };
-
-    const onPointerMove = (event) => {
-      if (!settingsRef.current.interactive) return;
-      toPointer(event);
-      if (sim.grab) {
-        if (press && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 6) press = null;
-        raycaster.ray.at(sim.grab.reach, sim.grab.target);
-        start();
-        return;
-      }
-      if (event.pointerType === 'touch') return;
-      hovering = !!pickCard();
-      setCursor(hovering ? 'grab' : '');
-    };
-
-    const onPointerUp = (event) => {
-      if (!sim.grab) return;
-      sim.grab = null;
-      if (press && event.type === 'pointerup' && performance.now() - press.time < 450) flip(press.point);
-      press = null;
-      canvas.releasePointerCapture?.(event.pointerId);
-      setCursor(hovering && event.pointerType !== 'touch' ? 'grab' : '');
-      start();
-    };
-
-    const onTouchStart = (event) => {
-      if (!settingsRef.current.interactive || event.touches.length !== 1) return;
-      toPointer(event.touches[0]);
-      if (pickCard()) event.preventDefault();
-    };
-
-    canvas.style.pointerEvents = 'none';
-    window.addEventListener('pointerdown', onPointerDown);
-    window.addEventListener('pointermove', onPointerMove);
-    window.addEventListener('pointerup', onPointerUp);
-    window.addEventListener('pointercancel', onPointerUp);
-    canvas.addEventListener('lostpointercapture', onPointerUp);
-    container.addEventListener('touchstart', onTouchStart, { passive: false });
+    const detachPointer = attachLanyardPointer({
+      canvas,
+      container,
+      camera,
+      cardGroup,
+      cardMeshes: [bodyMesh, frontMesh, backMesh],
+      sim,
+      settingsRef,
+      start,
+    });
 
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
@@ -649,12 +447,7 @@ const Lanyard = ({
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
-      window.removeEventListener('pointerdown', onPointerDown);
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerup', onPointerUp);
-      window.removeEventListener('pointercancel', onPointerUp);
-      canvas.removeEventListener('lostpointercapture', onPointerUp);
-      container.removeEventListener('touchstart', onTouchStart);
+      detachPointer();
       [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(mesh => mesh.geometry?.dispose());
       [frontMaterial, backMaterial, edgeMaterial, metalMaterial, bandMaterial].forEach(material => material.dispose());
       [frontTexture, backTexture, strapTexture, grain, weave].forEach(texture => texture.dispose());
