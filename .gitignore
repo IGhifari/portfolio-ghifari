@@ -26,3 +26,7 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Local AI agent skills & lockfile
+.agents/
+skills-lock.json

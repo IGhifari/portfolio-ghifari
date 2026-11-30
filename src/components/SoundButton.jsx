@@ -34,7 +34,7 @@ const songs = [
         title: "One Of The Girls",
         artist: "Jennie, Lily-Rose, The Weeknd",
         cover: "/audio/covers/sound2.webp",
-        audio: "/audio/sound4.mp3",
+        audio: "/audio/one_of_the_girls.mp3",
         duration: 242,
         color: "#3B82F6",
     },
