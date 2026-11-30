@@ -70,7 +70,7 @@ export const siteConfig = {
 - `src/data/experience.js` — Work experience and internships.
 - `src/data/education.js` — Formal academic background.
 - `src/data/certificates.js` — Certifications catalog.
-- `src/data/translations.js` — Bilingual UI dictionaries (`id` / `en`).
+- `src/data/i18n/` (`id.js`, `idV2.js`, `en.js`, `enV2.js`, `index.js`, re-exported via `src/data/translations.js`) — Bilingual UI dictionaries (`id` / `en`).
 
 ### 3. Configure Environment Variables (`.env`)
 ```bash
@@ -103,35 +103,10 @@ portfolio-ghifari/
 ├── public/                     # Static assets, audio, CV PDF, _redirects, sitemap.xml
 ├── scripts/                    # Post-build static SEO & sitemap generator
 ├── src/
-│   ├── components/             # Portfolio UI sections & interactive widgets
-│   │   ├── reactbits/          # Threads, TechText, LatticeLoader, LogoLoop, TiltedCard
-│   │   ├── ui/                 # FilterDropdown
-│   │   ├── About.jsx
-│   │   ├── AcademicBackground.jsx
-│   │   ├── CaseStudyDetail.jsx
-│   │   ├── CaseStudyList.jsx
-│   │   ├── Certificate.jsx
-│   │   ├── ChatAssistant.jsx
-│   │   ├── Contact.jsx
-│   │   ├── DeveloperTerminal.jsx
-│   │   ├── Experience.jsx
-│   │   ├── Footer.jsx
-│   │   ├── GithubActivity.jsx
-│   │   ├── IdKitPlayground.jsx
-│   │   ├── Journey.jsx
-│   │   ├── Lanyard.jsx
-│   │   ├── Navbar.jsx
-│   │   ├── NotFound.jsx
-│   │   ├── Profile.jsx
-│   │   ├── Project.jsx
-│   │   ├── RecruiterMode.jsx
-│   │   ├── SeasonalEffects.jsx
-│   │   ├── Skill.jsx
-│   │   ├── SoundButton.jsx
-│   │   └── TargetCursor.jsx
 │   ├── config/                 # site.js & seasonalEvents.js
 │   ├── context/                # ThemeContext, LanguageContext, RouterContext
-│   ├── data/                   # Bilingual portfolio datasets & translations
+│   ├── data/                   # Bilingual portfolio datasets & modular i18n/
+│   │   └── i18n/               # Split id/en & V2 translation dictionaries (re-exported by translations.js)
 │   ├── game/                   # 3D Explore world & mini-games (stack, bugs, runner)
 │   │   ├── bugs/               # Bug Hunter 3D mini-game
 │   │   ├── hub/                # /play 3D Game Hub
@@ -144,11 +119,51 @@ portfolio-ghifari/
 │   │   └── GamePage.jsx        # /play/explore entry page
 │   ├── hooks/                  # useAudioPlayer, useFocusTrap
 │   ├── services/               # githubService.js
-│   ├── styles/                 # Modular CSS & Tailwind utilities
+│   ├── shared/
+│   │   └── components/         # Cross-version components (V1 & V2)
+│   │       ├── id-kit-playground/  # Modular @ghifari29/id-kit playground tabs & hook
+│   │       ├── terminal/       # TerminalOutputEntry
+│   │       ├── DeveloperTerminal.jsx
+│   │       ├── IdKitPlayground.jsx
+│   │       ├── PortfolioSwitcher.jsx
+│   │       ├── SeasonalEffects.jsx
+│   │       └── SeasonalEffects.css
+│   ├── styles/                 # Global Index.css tokens & V1-scoped Components.css
 │   ├── utils/                  # router, seo, terminalCommands, contactValidation, projectExplorer
+│   ├── v1/
+│   │   └── components/         # Portfolio V1 UI sections, co-located CSS & feature modules
+│   │       ├── chat-assistant/ # Modular AI chat assistant hook, helpers & subcomponents
+│   │       ├── github-activity/# Modular GitHub activity hook, keyboard nav & bento grid
+│   │       ├── lanyard/        # Modular Three.js lanyard scene, band renderer, pointer & physics
+│   │       ├── project/        # ProjectArchiveCard, ProjectMasonryCard, ProjectModalContent
+│   │       ├── reactbits/      # Threads, TechText, LatticeLoader, LogoLoop, TiltedCard
+│   │       ├── recruiter-mode/ # Modular Recruiter Mode sections, hook & helpers
+│   │       ├── ui/             # FilterDropdown
+│   │       ├── About.jsx
+│   │       ├── AcademicBackground.jsx
+│   │       ├── CaseStudyDetail.jsx
+│   │       ├── CaseStudyList.jsx
+│   │       ├── Certificate.jsx
+│   │       ├── ChatAssistant.jsx
+│   │       ├── Contact.jsx
+│   │       ├── Experience.jsx
+│   │       ├── Footer.jsx
+│   │       ├── GithubActivity.jsx
+│   │       ├── Journey.jsx
+│   │       ├── Lanyard.jsx
+│   │       ├── LastUpdated.jsx
+│   │       ├── Navbar.jsx
+│   │       ├── NotFound.jsx
+│   │       ├── Profile.jsx
+│   │       ├── Project.jsx
+│   │       ├── RecruiterMode.jsx
+│   │       ├── Skill.jsx
+│   │       ├── SoundButton.jsx
+│   │       └── TargetCursor.jsx
+│   ├── v2/                     # Portfolio V2 editorial experience (pages, sections, motion, theme)
 │   ├── App.jsx
 │   └── main.jsx
-├── tests/                      # 30 Node.js test suites (371 tests)
+├── tests/                      # 30 Node.js test suites (413 tests)
 ├── index.html
 ├── tailwind.config.js
 ├── vite.config.js
