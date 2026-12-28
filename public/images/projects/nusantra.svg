@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Nusantra — Indonesian Public Transit Guide showcase">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#18181B" stroke-width="1" />
+    </pattern>
+    <radialGradient id="accentGlow" cx="76%" cy="38%" r="42%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#080808" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="routeBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#60A5FA" />
+    </linearGradient>
+    <clipPath id="mapClip">
+      <rect x="860" y="164" width="636" height="340" rx="10" />
+    </clipPath>
+  </defs>
+
+  <!-- Base Dark Surface -->
+  <rect width="1600" height="900" fill="#080808" />
+  <rect width="1600" height="900" fill="url(#grid)" opacity="0.55" />
+  <rect width="1600" height="900" fill="url(#accentGlow)" />
+
+  <!-- Subtle outer frame -->
+  <rect x="1" y="1" width="1598" height="898" fill="none" stroke="#1F1F23" stroke-width="2" />
+
+  <!-- LEFT COLUMN -->
+  <!-- Category Badge -->
+  <rect x="84" y="96" width="410" height="44" rx="22" fill="#101014" stroke="#27272A" stroke-width="1.5" />
+  <circle cx="110" cy="118" r="6" fill="#3B82F6" />
+  <text x="130" y="124" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" letter-spacing="1.2">PUBLIC TRANSIT // MONOREPO</text>
+
+  <!-- Title & Subtitle -->
+  <text x="84" y="246" fill="#F5F5F5" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="88" font-weight="800" letter-spacing="-2.5">Nusantra</text>
+  <text x="84" y="298" fill="#A1A1AA" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="500" letter-spacing="-0.3">Indonesian Public Transit Guide &amp; Route Explorer</text>
+
+  <!-- Feature Summary Line -->
+  <text x="84" y="344" fill="#71717A" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="400">Route search · Travel time &amp; fare comparison · Live transit conditions</text>
+
+  <!-- Regional Coverage Grid (4 cards) -->
+  <text x="84" y="408" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="600" letter-spacing="1.4">// REGIONAL TRANSIT COVERAGE</text>
+
+  <!-- Card 1 -->
+  <rect x="84" y="428" width="320" height="84" rx="10" fill="#141414" stroke="#27272A" stroke-width="1.5" />
+  <circle cx="110" cy="456" r="5" fill="#3B82F6" />
+  <text x="126" y="462" fill="#F5F5F5" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="700">Jabodetabek</text>
+  <text x="110" y="492" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">KRL · MRT · LRT · TransJakarta</text>
+
+  <!-- Card 2 -->
+  <rect x="424" y="428" width="320" height="84" rx="10" fill="#141414" stroke="#27272A" stroke-width="1.5" />
+  <circle cx="450" cy="456" r="5" fill="#10B981" />
+  <text x="466" y="462" fill="#F5F5F5" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="700">Bandung Raya</text>
+  <text x="450" y="492" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">BRT · Commuter · Feeder Routes</text>
+
+  <!-- Card 3 -->
+  <rect x="84" y="530" width="320" height="84" rx="10" fill="#141414" stroke="#27272A" stroke-width="1.5" />
+  <circle cx="110" cy="558" r="5" fill="#F59E0B" />
+  <text x="126" y="564" fill="#F5F5F5" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="700">Yogyakarta–Solo</text>
+  <text x="110" y="594" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">KRL Jogja-Solo · Trans Jogja</text>
+
+  <!-- Card 4 -->
+  <rect x="424" y="530" width="320" height="84" rx="10" fill="#141414" stroke="#27272A" stroke-width="1.5" />
+  <circle cx="450" cy="558" r="5" fill="#A855F7" />
+  <text x="466" y="564" fill="#F5F5F5" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="20" font-weight="700">Semarang Raya</text>
+  <text x="450" y="594" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">Trans Semarang · Regional Corridors</text>
+
+  <!-- Tech Stack Pills -->
+  <text x="84" y="668" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="600" letter-spacing="1.4">// ARCHITECTURE &amp; STACK</text>
+
+  <!-- Row 1 Pills -->
+  <rect x="84" y="688" width="128" height="38" rx="8" fill="#121216" stroke="#27272A" stroke-width="1.2" />
+  <text x="148" y="712" text-anchor="middle" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">TypeScript</text>
+
+  <rect x="224" y="688" width="102" height="38" rx="8" fill="#121216" stroke="#27272A" stroke-width="1.2" />
+  <text x="275" y="712" text-anchor="middle" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">Next.js</text>
+
+  <rect x="338" y="688" width="90" height="38" rx="8" fill="#121216" stroke="#27272A" stroke-width="1.2" />
+  <text x="383" y="712" text-anchor="middle" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">React</text>
+
+  <rect x="440" y="688" width="104" height="38" rx="8" fill="#121216" stroke="#27272A" stroke-width="1.2" />
+  <text x="492" y="712" text-anchor="middle" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">Leaflet</text>
+
+  <rect x="556" y="688" width="108" height="38" rx="8" fill="#121216" stroke="#27272A" stroke-width="1.2" />
+  <text x="610" y="712" text-anchor="middle" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">Express</text>
+
+  <!-- Row 2 Pills -->
+  <rect x="84" y="740" width="132" height="38" rx="8" fill="#121216" stroke="#27272A" stroke-width="1.2" />
+  <text x="150" y="764" text-anchor="middle" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">PostgreSQL</text>
+
+  <rect x="228" y="740" width="132" height="38" rx="8" fill="#121216" stroke="#27272A" stroke-width="1.2" />
+  <text x="294" y="764" text-anchor="middle" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">WebSockets</text>
+
+  <rect x="372" y="740" width="164" height="38" rx="8" fill="#121216" stroke="#27272A" stroke-width="1.2" />
+  <text x="454" y="764" text-anchor="middle" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">Docker Compose</text>
+
+  <rect x="548" y="740" width="196" height="38" rx="8" fill="#121216" stroke="#27272A" stroke-width="1.2" />
+  <text x="646" y="764" text-anchor="middle" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">GitHub Actions CI</text>
+
+  <!-- RIGHT COLUMN: INTERACTIVE APP PREVIEW WINDOW -->
+  <rect x="832" y="96" width="692" height="708" rx="16" fill="#101010" stroke="#27272A" stroke-width="2" />
+
+  <!-- Window Header -->
+  <rect x="832" y="96" width="692" height="48" rx="16" fill="#141416" />
+  <rect x="832" y="128" width="692" height="16" fill="#141416" />
+  <line x1="832" y1="144" x2="1524" y2="144" stroke="#27272A" stroke-width="1.5" />
+  <circle cx="862" cy="120" r="6" fill="#EF4444" opacity="0.85" />
+  <circle cx="884" cy="120" r="6" fill="#F59E0B" opacity="0.85" />
+  <circle cx="906" cy="120" r="6" fill="#10B981" opacity="0.85" />
+  <text x="1178" y="125" text-anchor="middle" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">nusantra — transit-route-map</text>
+
+  <!-- Live WebSocket Pill -->
+  <rect x="1364" y="108" width="138" height="24" rx="12" fill="#0B1F17" stroke="#10B981" stroke-width="1" />
+  <circle cx="1380" cy="120" r="4" fill="#10B981" />
+  <text x="1392" y="124" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">WS LIVE FEED</text>
+
+  <!-- Map Canvas -->
+  <rect x="860" y="164" width="636" height="340" rx="10" fill="#0B0E14" stroke="#27272A" stroke-width="1.5" />
+
+  <g clip-path="url(#mapClip)">
+    <!-- Subtle Map Roads / Blocks -->
+    <path d="M 860 240 L 1496 220 M 860 330 L 1496 360 M 860 430 L 1496 410" stroke="#161C27" stroke-width="2" />
+    <path d="M 960 164 L 990 504 M 1120 164 L 1090 504 M 1280 164 L 1320 504 M 1410 164 L 1390 504" stroke="#161C27" stroke-width="2" />
+
+    <!-- Secondary Transit Corridor (Emerald) -->
+    <path d="M 910 446 C 1010 420, 1080 340, 1188 312 C 1274 290, 1344 268, 1446 216" fill="none" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 8" opacity="0.8" />
+
+    <!-- Primary Active Transit Route (Blue) -->
+    <path d="M 920 236 C 1020 250, 1068 358, 1188 352 C 1296 346, 1340 278, 1446 274" fill="none" stroke="url(#routeBlue)" stroke-width="6" stroke-linecap="round" />
+
+    <!-- Amber Feeder Line -->
+    <path d="M 1030 472 C 1100 420, 1140 388, 1188 352" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" opacity="0.85" />
+
+    <!-- Origin Pin -->
+    <circle cx="920" cy="236" r="14" fill="#3B82F6" opacity="0.24" />
+    <circle cx="920" cy="236" r="7" fill="#3B82F6" stroke="#F5F5F5" stroke-width="2.5" />
+
+    <!-- Destination Pin -->
+    <circle cx="1446" cy="274" r="14" fill="#10B981" opacity="0.24" />
+    <circle cx="1446" cy="274" r="7" fill="#10B981" stroke="#F5F5F5" stroke-width="2.5" />
+
+    <!-- Marker Cluster 1 (leaflet.markercluster style) -->
+    <circle cx="1188" cy="352" r="26" fill="#3B82F6" opacity="0.22" />
+    <circle cx="1188" cy="352" r="18" fill="#141926" stroke="#3B82F6" stroke-width="2.5" />
+    <text x="1188" y="357" text-anchor="middle" fill="#F5F5F5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">14</text>
+
+    <!-- Marker Cluster 2 -->
+    <circle cx="1328" cy="260" r="22" fill="#10B981" opacity="0.2" />
+    <circle cx="1328" cy="260" r="15" fill="#111C18" stroke="#10B981" stroke-width="2" />
+    <text x="1328" y="265" text-anchor="middle" fill="#F5F5F5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">8</text>
+
+    <!-- Marker Cluster 3 -->
+    <circle cx="1044" cy="402" r="20" fill="#F59E0B" opacity="0.18" />
+    <circle cx="1044" cy="402" r="14" fill="#1D170E" stroke="#F59E0B" stroke-width="2" />
+    <text x="1044" y="407" text-anchor="middle" fill="#F5F5F5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">6</text>
+
+    <!-- Map Overlay Legend Pill -->
+    <rect x="878" y="180" width="218" height="32" rx="8" fill="#101014" fill-opacity="0.92" stroke="#27272A" stroke-width="1" />
+    <text x="892" y="201" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Leaflet · MarkerCluster</text>
+  </g>
+
+  <!-- Route Comparison Section Header -->
+  <text x="860" y="544" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" letter-spacing="1.2">ROUTE COMPARISON · TRAVEL TIME, FARE &amp; CONDITIONS</text>
+
+  <!-- Route Option 1 (Recommended) -->
+  <rect x="860" y="562" width="636" height="96" rx="10" fill="#141418" stroke="#3B82F6" stroke-width="1.5" />
+  <rect x="880" y="578" width="96" height="22" rx="6" fill="#172554" />
+  <text x="928" y="593" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">FASTEST</text>
+  <text x="988" y="595" fill="#F5F5F5" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" font-weight="700">KRL Commuter + MRT Jakarta</text>
+  <text x="880" y="636" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">Est. 38 min  ·  Rp 11.000  ·  1 Transfer</text>
+  <circle cx="1376" cy="631" r="5" fill="#10B981" />
+  <text x="1390" y="636" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">SMOOTH</text>
+
+  <!-- Route Option 2 (Budget) -->
+  <rect x="860" y="674" width="636" height="96" rx="10" fill="#141414" stroke="#27272A" stroke-width="1.5" />
+  <rect x="880" y="690" width="96" height="22" rx="6" fill="#1C1917" stroke="#27272A" stroke-width="1" />
+  <text x="928" y="705" text-anchor="middle" fill="#D4D4D8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">ECONOMY</text>
+  <text x="988" y="707" fill="#F5F5F5" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" font-weight="700">KRL Commuter + TransJakarta</text>
+  <text x="880" y="748" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">Est. 46 min  ·  Rp 6.500   ·  1 Transfer</text>
+  <circle cx="1376" cy="743" r="5" fill="#F59E0B" />
+  <text x="1390" y="748" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">MODERATE</text>
+</svg>

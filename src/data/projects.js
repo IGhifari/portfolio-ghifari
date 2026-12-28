@@ -488,6 +488,89 @@ export const selectedProjects = [
     github: "https://github.com/IGhifari/blue-horizon-perlap",
     live: "https://blue-horizon-perlap.vercel.app/",
   },
+  {
+    id: "nusantra",
+    number: "08",
+    categoryKey: "fullstack",
+    category: {
+      id: "TRANSPORTASI PUBLIK / FULL-STACK",
+      en: "PUBLIC TRANSIT / FULL-STACK",
+    },
+    title: "Nusantra",
+    subtitle: {
+      id: "Panduan Transportasi Publik Indonesia",
+      en: "Indonesian Public Transit Guide",
+    },
+    description: {
+      id: "Aplikasi web panduan transportasi publik Indonesia untuk pencarian rute, perbandingan waktu tempuh dan tarif, serta informasi kondisi perjalanan transit lintas wilayah Indonesia (Jabodetabek, Bandung Raya, Yogyakarta–Solo, Semarang Raya, dan cakupan regional).",
+      en: "An Indonesian public transit guide web application for route search, travel time and fare comparison, and transit journey conditions across Indonesian regions (Jabodetabek, Bandung Raya, Yogyakarta–Solo, Semarang Raya, and regional coverage).",
+    },
+    metrics: [
+      { value: "4+ Area", label: { id: "Cakupan Multi-Wilayah", en: "Multi-Region Coverage" } },
+      { value: "Real-Time", label: { id: "Kondisi via WebSocket", en: "WebSocket Conditions" } },
+      { value: "Monorepo", label: { id: "TypeScript Workspaces", en: "TypeScript Workspaces" } },
+    ],
+    details: {
+      problem: {
+        id: "Informasi rute transportasi publik, estimasi waktu tempuh, perbandingan tarif antar moda, dan kondisi perjalanan di berbagai kawasan metropolitan Indonesia sering kali tersebar di banyak sumber terpisah sehingga menyulitkan penumpang merencanakan perjalanan lintas koridor maupun antar wilayah.",
+        en: "Public transit route information, travel time estimates, cross-mode fare comparisons, and journey conditions across Indonesian metropolitan areas are often fragmented across disparate sources, making it difficult for commuters to plan multi-corridor or regional trips.",
+      },
+      goals: {
+        id: "Menyediakan panduan transportasi publik Indonesia terpusat yang memudahkan pencarian rute, perbandingan estimasi waktu dan tarif secara transparan, pemetaan interaktif berbasis Leaflet, serta pembaruan kondisi perjalanan secara real-time.",
+        en: "Provide a centralized Indonesian public transit guide that simplifies route search, transparent travel time and fare comparisons, interactive Leaflet mapping, and real-time transit journey condition updates.",
+      },
+      solution: {
+        id: "Membangun aplikasi web full-stack dalam arsitektur TypeScript monorepo (npm workspaces) yang menggabungkan antarmuka Next.js dan React bersama peta interaktif Leaflet + leaflet.markercluster, layanan API Express dengan PostgreSQL, serta pembaruan kondisi transit melalui WebSockets.",
+        en: "Built a full-stack web application in a TypeScript monorepo (npm workspaces) combining a Next.js and React interface with interactive Leaflet + leaflet.markercluster maps, an Express and PostgreSQL backend, and WebSockets for live transit condition updates.",
+      },
+      architecture: {
+        id: "Arsitektur TypeScript monorepo berbasis npm workspaces yang memisahkan aplikasi frontend Next.js + React (dengan visualisasi peta Leaflet dan leaflet.markercluster) dari layanan backend Express, basis data relasional PostgreSQL, dan kanal WebSockets, dilengkapi orkestrasi Docker Compose serta pipeline GitHub Actions CI.",
+        en: "TypeScript monorepo architecture using npm workspaces separating the Next.js + React frontend (with Leaflet and leaflet.markercluster map visualization) from the Express backend, PostgreSQL relational database, and WebSockets channel, supported by Docker Compose orchestration and GitHub Actions CI.",
+      },
+      features: {
+        id: [
+          "Pencarian rute transportasi publik lintas koridor dan cakupan multi-wilayah (Jabodetabek, Bandung Raya, Yogyakarta–Solo, Semarang Raya, serta cakupan regional)",
+          "Perbandingan estimasi waktu tempuh dan tarif antar opsi perjalanan transit",
+          "Pemetaan halte, stasiun, dan rute interaktif menggunakan Leaflet dan leaflet.markercluster",
+          "Pemantauan kondisi perjalanan transit secara langsung melalui koneksi WebSockets",
+          "Infrastruktur pengembangan dan pengujian terstandarisasi dengan TypeScript monorepo (npm workspaces), Docker Compose, dan GitHub Actions CI",
+        ],
+        en: [
+          "Public transit route search across corridors and Indonesian regions (Jabodetabek, Bandung Raya, Yogyakarta–Solo, Semarang Raya, and regional coverage)",
+          "Side-by-side travel time and fare comparison across transit route options",
+          "Interactive stop, station, and route mapping powered by Leaflet and leaflet.markercluster",
+          "Live transit journey condition updates delivered over WebSockets",
+          "Standardized development and CI workflow powered by a TypeScript monorepo (npm workspaces), Docker Compose, and GitHub Actions CI",
+        ],
+      },
+      contribution: {
+        id: "Full-Stack Developer — merancang arsitektur TypeScript monorepo (npm workspaces), membangun antarmuka pencarian rute & peta Leaflet di Next.js/React, mengembangkan API Express + PostgreSQL dan kanal WebSockets, serta menyiapkan Docker Compose dan GitHub Actions CI.",
+        en: "Full-Stack Developer — architected the TypeScript monorepo (npm workspaces), built the Next.js/React route search and Leaflet map interface, developed the Express + PostgreSQL API and WebSockets channel, and configured Docker Compose and GitHub Actions CI.",
+      },
+      process: {
+        id: [
+          "Memetakan kebutuhan pencarian rute, perbandingan tarif/waktu tempuh, dan struktur data transportasi publik lintas wilayah Indonesia (Jabodetabek, Bandung Raya, Yogyakarta–Solo, Semarang Raya).",
+          "Menyusun struktur TypeScript monorepo menggunakan npm workspaces serta lingkungan pengembangan lokal berbasis Docker Compose dan PostgreSQL.",
+          "Mengimplementasikan antarmuka peta interaktif Next.js + React dengan Leaflet dan leaflet.markercluster serta layanan backend Express dan WebSockets.",
+          "Mengotomatiskan pemeriksaan build dan kualitas kode melalui pipeline GitHub Actions CI.",
+        ],
+        en: [
+          "Mapped route search workflows, fare/travel-time comparison requirements, and multi-region Indonesian transit coverage (Jabodetabek, Bandung Raya, Yogyakarta–Solo, Semarang Raya).",
+          "Structured the TypeScript monorepo with npm workspaces alongside a containerized Docker Compose and PostgreSQL development setup.",
+          "Implemented the interactive Next.js + React mapping UI using Leaflet and leaflet.markercluster paired with Express APIs and WebSockets.",
+          "Automated build and code verification checks using GitHub Actions CI.",
+        ],
+      },
+      learnings: {
+        id: "Mengelola aplikasi transit multi-wilayah dalam satu TypeScript monorepo menjaga konsistensi tipe data antara antarmuka peta Next.js/Leaflet dan layanan Express/PostgreSQL. Menggabungkan pemodelan rute yang terstruktur dengan pembaruan WebSockets serta orkestrasi Docker Compose mempermudah pengembangan fitur peta dan kondisi perjalanan secara andal.",
+        en: "Managing a multi-region transit application inside a TypeScript monorepo keeps data contracts consistent between the Next.js/Leaflet map UI and Express/PostgreSQL services. Pairing structured route data with WebSockets updates and Docker Compose orchestration enables reliable end-to-end development of mapping and transit condition features.",
+      },
+    },
+    image: "/images/projects/nusantra.svg",
+    tags: ["TypeScript", "Next.js", "React", "Leaflet", "Express", "PostgreSQL", "WebSockets", "Docker", "GitHub Actions"],
+    github: "https://github.com/IGhifari/nusantra",
+    live: null,
+  },
 ];
 
 export const otherProjects = [
