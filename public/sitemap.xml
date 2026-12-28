@@ -121,6 +121,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.ighifari.my.id/study-case/nusantra</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.ighifari.my.id/en/study-case/nusantra</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.ighifari.my.id/study-case/class-1ia08</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
